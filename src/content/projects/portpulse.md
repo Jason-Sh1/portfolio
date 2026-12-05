@@ -2,11 +2,12 @@
 title: PortPulse
 code: PP-1
 date: 2026-04-12
-order: 4
+order: 7
 function: Supply-chain risk dashboard on live ship-traffic data
-summary: A full-stack supply-chain early-warning dashboard that streams live ship-position data, scores port congestion, forecasts shipping prices, and turns anomalies into plain-English alerts. Built in 36 hours at Bitcamp 2026.
+summary: A full-stack supply-chain early-warning dashboard that streams live ship-position data, scores port congestion, forecasts shipping prices, and turns anomalies into plain-English alerts. Built by a team of four in 36 hours at Bitcamp 2026; I led the backend.
 status: Hackathon build
 award: 4th Place, Bitcamp (Advanced Data Science track)
+team: Team of 4, backend lead
 tags: [Python, FastAPI, XGBoost, pandas, WebSockets, React, Plotly, Ollama]
 github: https://github.com/Jason-Sh1/Bitcamp-2026
 features:

@@ -5,12 +5,12 @@
 export const profile = {
   name: 'Jason Shi',
   part: 'JS-1',
-  descriptor: 'Full-stack software engineer who builds with AI',
+  descriptor: 'Software engineer building full-stack products, AI tools and systems code',
   school: 'Computer Science, University of Maryland · Minor in General Business',
   email: 'jshi1213@umd.edu',
   siteUrl: 'https://jasonshi.vercel.app',
   description:
-    'Jason Shi: computer science student at the University of Maryland building full-stack products and AI tools, with software in production at Leidos.',
+    'Jason Shi: computer science student at the University of Maryland building full-stack products, AI tools and systems code, with software in production at Leidos.',
   links: [
     { label: 'GitHub', href: 'https://github.com/Jason-Sh1' },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/shi-j' },
@@ -23,8 +23,9 @@ export const revision = new Date().toISOString().slice(0, 7);
 
 export const features = [
   'Full stack: Python, TypeScript, FastAPI, React, PostgreSQL',
-  'Software in production at Leidos, used by 30+ people',
-  '1,600+ automated tests running in CI on every push',
+  'Software in production at Leidos, used by 30+ people and backed by 1,600+ tests',
+  'Chest Route: a live web tool with 23,000+ visits from 136 countries in four weeks',
+  'Systems code in C++, C and Go: a matching engine, a memory allocator, a job queue',
   'Builds with AI: Claude Code, the Claude API, agent harnesses and evals',
   '1st Place, AWS GenAI Innovation Hackathon',
 ];
@@ -32,8 +33,8 @@ export const features = [
 export const applications = [
   'Full-stack product engineering',
   'Applied AI and LLM tooling',
-  'Internal platforms and automation',
   'Backend services and data pipelines',
+  'Systems and performance-critical code',
 ];
 
 /** Pin configuration: an 8-pin DIP. Left pins 1–4 top to bottom, right pins 5–8 bottom to top. */
@@ -67,6 +68,7 @@ export const experience = [
     notes: [
       'Built and launched a full-stack portfolio tracker (FastAPI, async SQLAlchemy, React, PostgreSQL) used by 30+ people including PMO leadership, replacing a 446-formula Excel workbook.',
       'Shipped to a private NIST 800-171 Azure environment with Microsoft Entra single sign-on and role-based access; ran a security audit that fixed an email HTML-injection flaw.',
+      'Built a retrieval-augmented LLM pipeline that scans 39 U.S. electric utilities for upcoming commercial rate changes, backed by 389 offline tests and an accuracy harness, and an MCP server that checks whether Snowflake and PostgreSQL hold identical data.',
       'Received a return offer and extended part-time through the school year; now building a multi-team version.',
     ],
   },
@@ -103,12 +105,36 @@ export const qualifications = [
   { result: '1st Place', event: 'AWS GenAI Innovation Hackathon', note: 'PrepSync AI' },
   { result: '2nd Place', event: 'Google Build With AI Hackathon', note: '' },
   { result: '4th Place', event: 'Bitcamp, Advanced Data Science track', note: 'PortPulse' },
-  { result: 'Selected', event: 'Databricks Brickfest', note: 'Invite-only builder program' },
+  { result: 'Selected', event: 'Databricks BrickFest', note: '' },
   { result: 'Selected', event: 'Humana Early Identification Program', note: 'IT track' },
   { result: 'Awarded', event: 'Presidential Scholar', note: 'University of Maryland' },
 ];
 
 export const about = [
-  "I study computer science at the University of Maryland, with a minor in general business. I like full-stack problems: systems that have to work end to end, from the database to the screen someone relies on every day.",
-  "Most of what I build now uses AI, and I treat it like any other dependency: it gets tests, access control, and a security review before anyone depends on it. At Leidos that meant 1,600+ tests behind an app running in a NIST 800-171 environment. In my own projects it means things like an interview coach that adapts to how you actually practice, and a news reader that clusters coverage across many outlets so each briefing can cite its sources.",
+  "I study computer science at the University of Maryland, with a minor in general business. I like problems that have to work end to end, from the database to the screen someone relies on every day, and I like measuring the parts underneath: a matching engine, an allocator, a job queue under injected failures.",
+  "Most of what I build now uses AI, and I treat it like any other dependency: it gets tests, access control, and review before anyone depends on it. At Leidos that meant 1,600+ tests behind an app running in a NIST 800-171 environment. On Chest Route it meant directing AI coding agents with a rule that every substantial change goes to a fresh agent that reviews only the brief and the code, and keeping a sourced record behind every public number.",
+];
+
+/** Smaller builds, all in private repositories. No datasheet; one line each. */
+export const otherWork = [
+  {
+    name: 'evalkit',
+    function: 'Regression tests for LLM behavior: YAML suites, deterministic checks and a pinned LLM judge, compared against a saved baseline to gate CI',
+    stack: 'Python, Anthropic SDK, Ollama, GitHub Actions',
+  },
+  {
+    name: 'UMD course data MCP server',
+    function: 'Lets Claude answer University of Maryland course, section, professor and grade questions from live public data, behind a cached, rate-limited HTTP layer',
+    stack: 'Python, MCP SDK, httpx',
+  },
+  {
+    name: 'Hackathon judging platform',
+    function: 'Weighted rubrics, conflict-free judge assignment, judge-bias normalization with z-scores, and AI-drafted feedback that judges edit before approving',
+    stack: 'Next.js, TypeScript, PostgreSQL, Anthropic SDK',
+  },
+  {
+    name: 'Sourced',
+    function: 'News-summary prototype in which each claim must quote a source sentence; a deterministic verifier flags any claim it cannot confirm, scored on a 40-story evaluation set',
+    stack: 'Next.js, TypeScript, pgvector, Anthropic SDK, Ollama',
+  },
 ];

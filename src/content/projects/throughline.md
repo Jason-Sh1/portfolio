@@ -2,37 +2,40 @@
 title: Throughline
 code: TL-1
 date: 2026-10-25
-order: 2
+order: 3
 function: Clusters news coverage across outlets into source-cited daily editions
-summary: An AI news-understanding app. Throughline groups coverage of each news event across hundreds of outlets and is being built to give every story a short, source-cited briefing, published as finite daily editions.
+summary: An AI news-understanding app. Throughline groups coverage of each news event across hundreds of outlets and writes each story a short briefing in which every sentence must cite its sources, published as finite daily editions.
 status: In progress
-tags: [Python, Next.js, TypeScript, Supabase, pgvector, HDBSCAN]
+tags: [Python, Claude API, Next.js, TypeScript, Supabase, pgvector, HDBSCAN]
 github: https://github.com/Jason-Sh1/Throughline
 features:
   - Ingests 281 curated RSS feeds plus the GDELT and Guardian APIs, with conditional GET, per-host rate limits, and robots.txt respected
   - Near-duplicate detection with URL canonicalization, title hashing, and SimHash, so republished wire stories count once
   - Online clustering on local sentence embeddings, plus a nightly HDBSCAN pass that merges and splits clusters
+  - Story cards written by Claude Haiku through the Batch API with prompt caching; any sentence without a valid source citation is dropped
   - Outlets tagged with AllSides media-bias ratings so each story's coverage spread is visible
 specs:
   - { label: Feeds, value: "281, spectrum-balanced" }
   - { label: Embeddings, value: "all-MiniLM-L6-v2, 384-dim, local" }
   - { label: Vector index, value: "pgvector HNSW on Supabase Postgres" }
   - { label: Cluster threshold, value: "0.66 cosine, tuned by a 12-config sweep" }
-  - { label: Retention, value: "Raw text purged after 14 days" }
+  - { label: Synthesis, value: "Claude Haiku 5.5, Batch API, prompt caching" }
+  - { label: First live edition, value: "10 stories for $0.008 in model cost" }
+  - { label: Retention, value: "14-day raw-text purge job" }
 pipeline:
   - { label: Fetch, detail: "RSS, GDELT, Guardian" }
   - { label: Dedupe, detail: "canonical URL, SimHash" }
   - { label: Embed, detail: "MiniLM, pgvector" }
   - { label: Cluster, detail: "online + nightly HDBSCAN" }
-  - { label: Briefing, detail: "cited LLM synthesis (next)" }
+  - { label: Briefing, detail: "cited synthesis, Claude" }
 ---
 
 A single news event shows up as dozens of near-identical articles from outlets across the spectrum. Throughline's job is to treat that as one story, and to make the summary of it accountable to its sources.
 
 ## What's built
 
-The ingestion and clustering pipeline is done: fetchers for RSS, GDELT, and the Guardian; deduplication that tracks how many outlets republished a story; local embeddings stored in pgvector; and clustering tuned against a live 72-hour window (threshold raised from 0.62 to 0.66 after a 12-configuration sweep). CI runs lint, tests, migrations, and row-level security tests on every push.
+The pipeline runs end to end on the main branch: fetchers for RSS, GDELT, and the Guardian; deduplication that tracks how many outlets republished a story; local embeddings stored in pgvector; clustering tuned against a live 72-hour window (threshold raised from 0.62 to 0.66 after a 12-configuration sweep); and LLM extraction and synthesis that turn each cluster into a story card. A citation filter drops any sentence without valid source IDs and strips invented ones, and an edition builder ranks the clusters into a finite daily edition. CI runs lint, tests, migrations, and row-level security tests on every push.
 
 ## What's next
 
-LLM extraction and synthesis, with a hard rule: any briefing sentence without a valid source citation is dropped. After that, a verification pass and an evaluation suite (faithfulness, citation precision and recall, clustering F1) that gates CI.
+A verification pass, an evaluation suite that gates CI (faithfulness, citation precision and recall, clustering F1), the reader interface, and offline reading are built on branches in review. After those: accounts and personalization, a hand-labeled gold set for the evals, and a public launch.

@@ -2,7 +2,7 @@
 title: Clarity Cash
 code: CC-1
 date: 2025-11-15
-order: 6
+order: 10
 function: Budgeting on real bank data that separates fixed from flexible spending
 summary: A financial-literacy web app that connects to real bank accounts through Plaid and separates the spending you can control from the spending you can't. Built by a team of four in 24 hours at Technica 2025.
 status: Hackathon build

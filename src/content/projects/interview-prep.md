@@ -2,7 +2,7 @@
 title: Interview Prep
 code: IP-1
 date: 2026-10-04
-order: 1
+order: 2
 function: Adaptive LeetCode plan, live voice mock interviews, feedback reports
 summary: An AI-personalized platform for software engineering interview prep. A pattern-based practice track re-plans after every attempt, an AI interviewer talks with you while watching your code, and every mock ends in a feedback report that feeds back into the plan.
 status: In progress
@@ -12,9 +12,10 @@ features:
   - Daily plan that re-plans after every attempt, using mastery gating, FSRS spaced repetition, interleaving, and target-company frequency
   - Live voice mock interviews with an AI interviewer that sees your code and test runs as you type
   - Feedback reports built from the code-edit timeline and both sides of the transcript, with a replay page
-  - AI-assisted coding and debugging rounds, plus a weekly research job that keeps company interview data current
+  - AI-assisted coding, code comprehension and debugging rounds, plus a weekly research job that keeps company interview data current
+  - System design rounds on a shared whiteboard and behavioral rounds with a story bank
 specs:
-  - { label: Problem bank, value: "55 problems over 18 patterns" }
+  - { label: Problem bank, value: "144 problems over 18 patterns" }
   - { label: Code execution, value: "Python (Pyodide) and JavaScript, in the browser" }
   - { label: Scheduling, value: "FSRS (ts-fsrs)" }
   - { label: Database, value: "PostgreSQL, embedded PGlite for local use" }
@@ -40,4 +41,4 @@ The mock interviewer runs in the same editor you practice in. It watches code ed
 
 ## Status
 
-Phases 1 and 2 (the practice core and live voice mocks) are built. Phase 3, the feedback loop, has started.
+The practice core, live voice mocks, and the feedback loop (reports, replay, and weak spots fed back into the plan) are built, along with AI-assisted, comprehension and debugging rounds. System design and behavioral rounds are built on a shared conversation-round engine; a code walkthrough round is planned. It runs locally and is not deployed yet.
