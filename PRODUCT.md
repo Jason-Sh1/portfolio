@@ -45,8 +45,8 @@ A CS student at the University of Maryland whose work is already in production: 
 - Campus Coders Crew: SWE then technical lead of 6 developers; Thai Student Association site for 700+ members.
 - Honors: 1st Place AWS GenAI Innovation Hackathon (PrepSync AI), 2nd Place Google Build With AI, 4th Place Bitcamp Advanced Data Science track (PortPulse), Presidential Scholar, Humana Early ID Program, Databricks BrickFest.
 - Smithsonian National Air and Space Museum: Museum Aid, 2023 to 2026.
-- Chest Route (Nov to Dec 2026): live at https://chestroute.com; 23,653 visits from 136 countries, 7 Nov to 3 Dec 2026; 1,381 unit tests; built by directing AI coding agents. Repo private.
-- Systems projects (private repos, laptop measurements in WSL2): cpp-order-book (55–56 M mixed ops/s, 2.6–2.7× a std::map book, p50 24–25 ns), concurrent-job-queue (2,308 to 3,768 jobs/s at 1 to 8 workers, 0 lost jobs in chaos runs), c-memory-allocator (v2 faster than glibc on 6 of 10 traces).
+- Chest Route (Nov to Dec 2026): live at https://chestroute.com; 23,653 visits from 136 countries, 7 Nov to 3 Dec 2026; 1,368 unit tests (v4.27); built by directing AI coding agents. Repo private.
+- Systems projects (private repos, laptop measurements in WSL2): cpp-order-book (55–56 M mixed ops/s, 2.6–2.7× a std::map book, p50 24–25 ns), concurrent-job-queue (2,308–2,397 jobs/s with 1 worker process, 3,592–3,768 with 8; 0 lost jobs in chaos runs), c-memory-allocator (v2 faster than glibc on 6 of 10 traces).
 - Public repos: interview-prep, Throughline, agent-labs, Bitcamp-2026 (PortPulse), aforti1/clarity-cash.
 - Absent: no testimonials, no project screenshots in the repo. The only live demo URL is chestroute.com. Do not invent any of these.
 

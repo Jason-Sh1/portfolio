@@ -15,7 +15,7 @@ Personal portfolio. Built with [Astro](https://astro.build), designed as an engi
    order: 7                    # position in the Selected work table
    function: One line for the selection table   # max 90 chars
    summary: Two or three sentences for the project sheet. # max 320 chars
-   status: Shipped             # Shipped | In progress | Hackathon build
+   status: Shipped             # Shipped | Complete | In progress | Hackathon build
    award: 1st Place, Some Hackathon   # optional
    tags: [Python, FastAPI]
    github: https://github.com/Jason-Sh1/repo   # optional

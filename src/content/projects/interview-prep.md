@@ -13,7 +13,7 @@ features:
   - Live voice mock interviews with an AI interviewer that sees your code and test runs as you type
   - Feedback reports built from the code-edit timeline and both sides of the transcript, with a replay page
   - AI-assisted coding, code comprehension and debugging rounds, plus a weekly research job that keeps company interview data current
-  - System design rounds on a shared whiteboard and behavioral rounds with a story bank
+  - System design rounds on a whiteboard the AI interviewer reads, and behavioral rounds with a story bank
 specs:
   - { label: Problem bank, value: "144 problems over 18 patterns" }
   - { label: Code execution, value: "Python (Pyodide) and JavaScript, in the browser" }

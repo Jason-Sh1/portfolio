@@ -11,15 +11,15 @@ demo: https://chestroute.com
 features:
   - Route search as a team orienteering problem, with a route grown from every chest, improved by local search, then by a seeded iterated local search to escape dead ends
   - Squad plans whose routes share no chests, chosen for the time the whole party has together in a match
-  - Chest positions, water bodies and place names read from the installed game's files by a C# extractor; the map is rendered from the same files
+  - Chest positions, water bodies and place names read from the installed game's files by C# tools; the map tiles are rendered from the same files
   - Travel time that counts swim-deep water at the game's swim speed and adds an estimated cost for each metre of height
   - A daily GitHub Action that archives the site's visit figures, so every traffic number has a record behind it
 specs:
   - { label: Visits, value: "23,653 from 136 countries (7 Nov to 3 Dec 2026)" }
   - { label: Busiest day, value: "2,373 visits (15 Nov 2026)" }
-  - { label: Unit tests, value: "1,381, plus a browser suite in 4 profiles" }
+  - { label: Tests, value: "1,368 unit tests, 55 browser tests in 4 profiles (v4.27)" }
   - { label: Routable chests, value: "931 (patch 43.10)" }
-  - { label: Patch rebuild, value: "About 4.5 hours from game update to live" }
+  - { label: Patch 43.10 rebuild, value: "Live 4.5 hours after the game update" }
   - { label: Hosting, value: "Static site on Cloudflare Pages, no accounts, no cookies" }
 pipeline:
   - { label: Game files, detail: "C# extractor" }
@@ -37,10 +37,10 @@ The planner treats it as a team orienteering problem and solves it with a heuris
 
 ## Data from the game itself
 
-A C# tool reads the installed game's files for chest positions, water and the map's own place names, and three.js in headless Chromium renders the map tiles from the same data. When a patch landed at 4:44 AM on 12 November, the rebuilt site was live at 9:09 AM.
+C# tools read the installed game's files for chest positions, water and the map's own place names, and three.js in headless Chromium renders the map tiles from the same data. When a patch landed at 4:44 AM on 12 November, the rebuilt site was live at 9:09 AM.
 
 ## How it was built
 
-I owned the product and directed AI coding agents (Claude Code) to write it, with one rule: every substantial change went to a fresh agent that reviewed only the brief and the code before it shipped. Releases had to pass both type checks, the unit suite and the browser suite, and every public number was kept in a sourced fact sheet. The hunt ended on 5 December 2026, and the site stays up as an archive.
+I owned the product and directed AI coding agents (Claude Code) to write it. The rule was that every substantial change goes to a fresh agent that reviews only the brief and the code before it ships, and that a release passes both type checks, the unit suite and the browser suite; the project log records the few releases that went out without one. Every public number is kept in a sourced fact sheet. The hunt runs to 5 December 2026.
 
-Visits are browsing sessions counted by Cloudflare Web Analytics without cookies, not unique people.
+Visits are browsing sessions that Cloudflare Web Analytics estimates from a sample, without cookies. They are not unique people and include my own visits.

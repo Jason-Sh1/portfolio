@@ -5,7 +5,7 @@ date: 2026-10-31
 order: 6
 function: malloc, free, realloc and calloc from scratch in C, measured against glibc
 summary: malloc, free, realloc and calloc written from scratch in C17, in two versions that share one block format. Both run real programs like ls, python3 and gcc through LD_PRELOAD, and both are benchmarked against glibc on ten traces, two of them recorded from real gcc and python3 runs.
-status: Shipped
+status: Complete
 tags: [C17, Make, Valgrind, Python]
 features:
   - v1, an implicit free list with first fit, boundary tags and immediate coalescing
@@ -30,7 +30,7 @@ A working allocator is half the project. The other half is measuring it fairly a
 
 ## Where it wins and where it loses
 
-Against glibc, v2 is faster on six of the ten traces and slower on four. The losses, 0.43× to 0.84×, are on small-object churn, where glibc's per-thread cache skips the coalescing v2 does on every free. Four of the wins are 1.2× to 2.3× on lifetime-structured and mixed-size traces. The two largest, 3.0× and 8.1×, turned out under review to come mostly from glibc's heap-trimming policy rather than from v2's free lists: with trimming turned off they shrink to 1.2× and 1.1×. The results file reports both columns.
+Against glibc, v2 is faster on six of the ten traces and slower on four. The losses, 0.43× to 0.84×, are on small-object churn, most likely (not yet profiled) because glibc's per-thread cache skips the coalescing v2 does on every free. Three wins are 1.2× to 2.3× on lifetime-structured and mixed-size traces; a fourth, 1.2× on a trace recorded from python3, is within run-to-run noise. The two largest, 3.0× and 8.1×, turned out under review to come mostly from glibc's heap-trimming policy rather than from v2's free lists: with trimming turned off they shrink to 1.2× and 1.1×. The results file reports both columns.
 
 ## Known limits
 

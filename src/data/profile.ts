@@ -134,7 +134,7 @@ export const otherWork = [
   },
   {
     name: 'Sourced',
-    function: 'News-summary prototype in which each claim must quote a source sentence; a deterministic verifier flags any claim it cannot confirm, scored on a 40-story evaluation set',
+    function: 'News-summary prototype in which each claim must quote a source sentence; a deterministic verifier flags any claim it cannot confirm, scored on a 40-story evaluation set (AI-labeled, human check pending)',
     stack: 'Next.js, TypeScript, pgvector, Anthropic SDK, Ollama',
   },
 ];

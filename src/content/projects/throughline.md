@@ -4,7 +4,7 @@ code: TL-1
 date: 2026-10-25
 order: 3
 function: Clusters news coverage across outlets into source-cited daily editions
-summary: An AI news-understanding app. Throughline groups coverage of each news event across hundreds of outlets and writes each story a short briefing in which every sentence must cite its sources, published as finite daily editions.
+summary: An AI news-understanding app. Throughline groups coverage of each news event across more than 100 outlets, writes each story a short briefing in which every sentence must cite its sources, and assembles them into finite daily editions. Verification and the reader interface are in review.
 status: In progress
 tags: [Python, Claude API, Next.js, TypeScript, Supabase, pgvector, HDBSCAN]
 github: https://github.com/Jason-Sh1/Throughline

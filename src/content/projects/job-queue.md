@@ -5,7 +5,7 @@ date: 2026-10-31
 order: 5
 function: PostgreSQL-backed job queue in Go, tested under injected failures
 summary: A job queue in Go on PostgreSQL that keeps working under load and under failure. Workers claim jobs with SKIP LOCKED, leases and a reaper recover jobs from crashed workers, and scripted chaos runs (killed workers, added latency, flaky jobs, a dropped database) finished with zero lost jobs.
-status: Shipped
+status: Complete
 tags: [Go, PostgreSQL, Docker Compose, Prometheus, Grafana, k6]
 features:
   - Job claims with SELECT … FOR UPDATE SKIP LOCKED, so two workers never take the same job
@@ -14,7 +14,7 @@ features:
   - Runtime switches that crash a worker, add latency, fail jobs, or drop the database, with Prometheus metrics and a Grafana dashboard
   - A polite web crawler as the demo workload, against a bundled 2,000-page local test site
 specs:
-  - { label: Throughput, value: "2,308 jobs/s (1 worker) to 3,768 jobs/s (8 workers)" }
+  - { label: Throughput, value: "2,308–2,397 jobs/s with 1 worker process, 3,592–3,768 with 8 (8 concurrent jobs each)" }
   - { label: Lost jobs, value: "0 in every scaling and failure run" }
   - { label: Worker crash, value: "Orphaned jobs re-queued within 10.31 s (10 s lease)" }
   - { label: Producer load test, value: "981 req/s for 30 s, 0 server errors" }
@@ -28,7 +28,7 @@ pipeline:
   - { label: Metrics, detail: "Prometheus, Grafana" }
 ---
 
-Most queue demos only show the happy path. This one is measured on the unhappy ones: a worker killed mid-job, every job slowed to 300 ms, 30% of jobs failing at random, and every database connection cut and the database paused for eight seconds.
+Most queue demos only show the happy path. This one is measured on the unhappy ones: a worker killed mid-job, every job slowed to 300 ms, 30% of job attempts failing at random, and every database connection cut and the database paused for eight seconds.
 
 ## What the failure runs showed
 

@@ -5,7 +5,7 @@ date: 2026-10-31
 order: 4
 function: C++20 limit order book and matching engine, benchmarked against std::map
 summary: A single-threaded limit order book and matching engine in C++20 with price-time priority. An array-based book runs 55 to 56 million mixed operations a second, 2.6 to 2.7 times a textbook std::map book on the same order stream, and is checked against a slow reference book after every operation.
-status: Shipped
+status: Complete
 tags: [C++20, CMake, GoogleTest, Google Benchmark]
 features:
   - Limit, market, cancel and modify orders with partial fills, matched by best price and then arrival time
