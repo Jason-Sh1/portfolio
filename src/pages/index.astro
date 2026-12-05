@@ -10,6 +10,7 @@ import {
   experience,
   qualifications,
   about,
+  otherWork,
 } from '../data/profile';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
@@ -88,6 +89,29 @@ const month = (d: Date) =>
       </tbody>
     </table>
     <p class="footnote">Select a project for its full datasheet: features, specifications, and block diagram.</p>
+
+    <h3 class="sec also-h" id="also-h">Also built</h3>
+    <table class="dt also" aria-labelledby="also-h">
+      <thead>
+        <tr>
+          <th scope="col">Project</th>
+          <th scope="col">Function</th>
+          <th scope="col">Stack</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          otherWork.map((w) => (
+            <tr>
+              <th scope="row">{w.name}</th>
+              <td>{w.function}</td>
+              <td class="muted">{w.stack}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="footnote">Working builds with tests and CI, not deployed. Their repositories are private.</p>
   </section>
 
   <section id="results" class="block" aria-labelledby="results-h">
@@ -313,6 +337,26 @@ const month = (d: Date) =>
     text-align: left;
   }
 
+  /* Also built */
+  .also-h {
+    margin-top: 2.75rem;
+  }
+
+  .also th[scope='row'] {
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .also td {
+    max-width: 52ch;
+  }
+
+  .also .muted {
+    font-size: 0.88rem;
+    max-width: 22ch;
+  }
+
   /* Characteristics */
   .chars th[scope='row'] {
     font-weight: 600;
@@ -510,6 +554,49 @@ const month = (d: Date) =>
     .fa {
       grid-template-columns: minmax(0, 1fr);
       gap: 1.5rem;
+    }
+
+    /* Also-built table becomes stacked entries. */
+    .also thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .also,
+    .also tbody,
+    .also tr,
+    .also td,
+    .also th {
+      display: block;
+    }
+
+    .also tr {
+      padding-block: 0.8rem;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .also tbody tr:first-child {
+      border-top: 1px solid var(--rule);
+    }
+
+    .also td,
+    .also th {
+      padding: 0;
+      border: 0 !important;
+      max-width: none;
+    }
+
+    .also th[scope='row'] {
+      white-space: normal;
+      margin-bottom: 0.2rem;
+    }
+
+    .also .muted {
+      margin-top: 0.25rem;
+      max-width: none;
     }
 
     .chars thead th:nth-child(2),

@@ -2,7 +2,7 @@
 title: Agent Labs
 code: AL-1
 date: 2026-10-11
-order: 3
+order: 8
 function: Five runnable labs on how AI agent harnesses and orchestrators work
 summary: Five small, runnable setups for learning how agent harnesses, orchestrators, and agent environments work, from a 300-line agent loop to parallel agents in git worktrees, evals, and a sandboxed container. All of them run against a tiny Python project with three seeded bugs.
 status: Shipped

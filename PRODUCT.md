@@ -28,8 +28,9 @@ A CS student at the University of Maryland whose work is already in production: 
 
 - No graduation year and no GPA anywhere on the site, by design.
 - No downloadable résumé on the site (removed deliberately).
-- Featured projects: Interview Prep, Throughline, PortPulse, Agent Labs, PrepSync AI, Clarity Cash. Jarvis is private and stays off the site.
-- Throughline is an in-progress MVP; describe it as in progress.
+- Featured projects (in order): Chest Route, Interview Prep, Throughline, Order Book, Job Queue, Memory Allocator, PortPulse, Agent Labs, PrepSync AI, Clarity Cash. An "Also built" table lists evalkit, the UMD course data MCP server, the hackathon judging platform and Sourced, one line each with no metrics. Jarvis is private and stays off the site.
+- Interview Prep and Throughline are in progress; describe them that way. Order Book, Job Queue, Memory Allocator and the Also-built projects live in private repositories: never link them; quote only figures from each repo's RESULTS.md, with the measurement conditions.
+- Chest Route visit figures come from the repo's `stats` branch and its `docs/career/facts.md`. Say "visits", never "players" or "users", and never "optimal" routes.
 - Keep almost no client-side JavaScript; content must read fine without JS.
 
 ## Brand Commitments
@@ -39,13 +40,15 @@ A CS student at the University of Maryland whose work is already in production: 
 
 ## Evidence on Hand
 
-- Leidos (May 2026 to present): full-stack portfolio tracker (FastAPI, async SQLAlchemy, React, PostgreSQL), 30+ users including PMO leadership, replaced a 446-formula Excel workbook; 8 email workflows, 51% fewer reminder emails; NIST 800-171 Azure with Entra SSO; fixed an email HTML-injection flaw; 67% fewer DB queries per request, 80% faster desktop startup; 1,600+ tests in GitLab CI; return offer, extended part-time.
+- Leidos (May 2026 to present): also a retrieval-augmented LLM pipeline scanning 39 U.S. electric utilities for rate changes (389 offline tests, accuracy harness) and an MCP server checking Snowflake/PostgreSQL data parity. Full-stack portfolio tracker (FastAPI, async SQLAlchemy, React, PostgreSQL), 30+ users including PMO leadership, replaced a 446-formula Excel workbook; 8 email workflows, 51% fewer reminder emails; NIST 800-171 Azure with Entra SSO; fixed an email HTML-injection flaw; 67% fewer DB queries per request, 80% faster desktop startup; 1,600+ tests in GitLab CI; return offer, extended part-time.
 - Claude Builder Club at UMD: co-founder and Director of External Affairs; 1,500+ members, meetings up to 250+; hackathons up to 380+ participants; judged 50+ AI/ML projects; brought in an Anthropic engineer for an MCP webinar.
 - Campus Coders Crew: SWE then technical lead of 6 developers; Thai Student Association site for 700+ members.
-- Honors: 1st Place AWS GenAI Innovation Hackathon (PrepSync AI), 2nd Place Google Build With AI, 4th Place Bitcamp Advanced Data Science track (PortPulse), Presidential Scholar, Humana Early ID Program, Databricks Brickfest.
+- Honors: 1st Place AWS GenAI Innovation Hackathon (PrepSync AI), 2nd Place Google Build With AI, 4th Place Bitcamp Advanced Data Science track (PortPulse), Presidential Scholar, Humana Early ID Program, Databricks BrickFest.
 - Smithsonian National Air and Space Museum: Museum Aid, 2023 to 2026.
-- Repos: interview-prep, Throughline, agent-labs, Bitcamp-2026 (PortPulse), aforti1/clarity-cash.
-- Absent: no testimonials, no project screenshots in the repo, no live demo URLs. Do not invent any of these.
+- Chest Route (Nov to Dec 2026): live at https://chestroute.com; 23,653 visits from 136 countries, 7 Nov to 3 Dec 2026; 1,368 unit tests (v4.27); built by directing AI coding agents. Repo private.
+- Systems projects (private repos, laptop measurements in WSL2): cpp-order-book (55–56 M mixed ops/s, 2.6–2.7× a std::map book, p50 24–25 ns), concurrent-job-queue (2,308–2,397 jobs/s with 1 worker process, 3,592–3,768 with 8; 0 lost jobs in chaos runs), c-memory-allocator (v2 faster than glibc on 6 of 10 traces).
+- Public repos: interview-prep, Throughline, agent-labs, Bitcamp-2026 (PortPulse), aforti1/clarity-cash.
+- Absent: no testimonials, no project screenshots in the repo. The only live demo URL is chestroute.com. Do not invent any of these.
 
 ## Product Principles
 

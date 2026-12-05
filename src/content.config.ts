@@ -14,7 +14,7 @@ const projects = defineCollection({
     /** One line for the selection table. */
     function: z.string().max(90),
     summary: z.string().max(320),
-    status: z.enum(['Shipped', 'In progress', 'Hackathon build']),
+    status: z.enum(['Shipped', 'Complete', 'In progress', 'Hackathon build']),
     award: z.string().optional(),
     team: z.string().optional(),
     tags: z.array(z.string()).default([]),

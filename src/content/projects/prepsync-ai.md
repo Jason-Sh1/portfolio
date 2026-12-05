@@ -2,7 +2,7 @@
 title: PrepSync AI
 code: PS-1
 date: 2026-04-05
-order: 5
+order: 9
 function: Chained LLM workflow from résumé gap analysis to interview coaching
 summary: A chained LLM workflow on Amazon Bedrock that scores a résumé against a job description, recommends a project to close the gap, rewrites the résumé, builds a prep schedule, and coaches the student through interview questions.
 status: Hackathon build
