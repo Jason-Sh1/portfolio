@@ -2,23 +2,11 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PinOut from '../components/PinOut.astro';
-import {
-  profile,
-  features,
-  applications,
-  characteristics,
-  experience,
-  qualifications,
-  about,
-  otherWork,
-} from '../data/profile';
+import { profile, features, experience, qualifications, otherWork } from '../data/profile';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order
 );
-
-const month = (d: Date) =>
-  d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <Base title={`${profile.name} · ${profile.descriptor}`}>
@@ -30,14 +18,8 @@ const month = (d: Date) =>
     </div>
 
     <div class="fa">
-      <div>
-        <h2 class="sec">Features</h2>
-        <ul class="ticks">{features.map((f) => <li>{f}</li>)}</ul>
-      </div>
-      <div>
-        <h2 class="sec">Applications</h2>
-        <ul class="ticks">{applications.map((a) => <li>{a}</li>)}</ul>
-      </div>
+      <h2 class="sec">Features</h2>
+      <ul class="ticks">{features.map((f) => <li>{f}</li>)}</ul>
     </div>
 
     <div class="pins-col">
@@ -46,26 +28,41 @@ const month = (d: Date) =>
     </div>
   </section>
 
+  <section id="experience" class="block" aria-labelledby="exp-h">
+    <h2 class="sec" id="exp-h">Experience</h2>
+    <ol class="revs">
+      {
+        experience.map((job, i) => (
+          <li class:list={['rev', { current: i === 0 }]}>
+            <p class="rev-period">{job.period}</p>
+            <div class="rev-body">
+              <h3>
+                {job.org}
+                <span class="rev-role">{job.role}</span>
+              </h3>
+              <ul class="ticks rev-notes">{job.notes.map((n) => <li>{n}</li>)}</ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
   <section id="work" class="block" aria-labelledby="work-h">
     <h2 class="sec" id="work-h">Selected work</h2>
     <table class="dt selection">
       <thead>
         <tr>
-          <th scope="col">Part</th>
           <th scope="col">Project</th>
           <th scope="col">Function</th>
           <th scope="col">Status</th>
           <th scope="col">Stack</th>
-          <th scope="col" class="r">Date</th>
         </tr>
       </thead>
       <tbody>
         {
-          projects.map((p, i) => (
-            <tr class:list={{ lead: i === 0 }}>
-              <td class="part-cell">
-                <span class="part">{p.data.code}</span>
-              </td>
+          projects.map((p) => (
+            <tr>
               <th scope="row" class="name-cell">
                 <a href={`/projects/${p.id}/`}>{p.data.title}</a>
               </th>
@@ -80,120 +77,40 @@ const month = (d: Date) =>
                 )}
               </td>
               <td class="stack-cell muted">{p.data.tags.slice(0, 3).join(', ')}</td>
-              <td class="date-cell muted r">
-                <time datetime={p.data.date.toISOString().slice(0, 10)}>{month(p.data.date)}</time>
-              </td>
             </tr>
           ))
         }
-      </tbody>
-    </table>
-    <p class="footnote">Select a project for its full datasheet: features, specifications, and block diagram.</p>
-
-    <h3 class="sec also-h" id="also-h">Also built</h3>
-    <table class="dt also" aria-labelledby="also-h">
-      <thead>
-        <tr>
-          <th scope="col">Project</th>
-          <th scope="col">Function</th>
-          <th scope="col">Stack</th>
-        </tr>
-      </thead>
-      <tbody>
         {
           otherWork.map((w) => (
             <tr>
-              <th scope="row">{w.name}</th>
-              <td>{w.function}</td>
-              <td class="muted">{w.stack}</td>
+              <th scope="row" class="name-cell plain">{w.name}</th>
+              <td class="fn-cell">{w.function}</td>
+              <td class="status-cell">
+                <span class="status">Private</span>
+              </td>
+              <td class="stack-cell muted">{w.stack}</td>
             </tr>
           ))
         }
       </tbody>
     </table>
-    <p class="footnote">Working builds with tests and CI, not deployed. Their repositories are private.</p>
   </section>
 
-  <section id="results" class="block" aria-labelledby="results-h">
-    <h2 class="sec" id="results-h">Measured characteristics</h2>
-    <p class="sub">
-      Project portfolio tracker, built and launched as a Software Engineer Intern at Leidos.{' '}
-      <span class="muted">FastAPI, async SQLAlchemy, React, PostgreSQL on Azure.</span>
-    </p>
-    <table class="dt chars">
-      <thead>
-        <tr>
-          <th scope="col">Parameter</th>
-          <th scope="col">Conditions</th>
-          <th scope="col" class="r">Value<sup>1</sup></th>
-          <th scope="col">Unit</th>
-        </tr>
-      </thead>
+  <section id="awards" class="block" aria-labelledby="awards-h">
+    <h2 class="sec" id="awards-h">Awards</h2>
+    <table class="dt quals">
       <tbody>
         {
-          characteristics.map((c) => (
+          qualifications.map((q) => (
             <tr>
-              <th scope="row">
-                {c.param}
-                <span class="cond-m">{c.cond}</span>
-              </th>
-              <td class="muted">{c.cond}</td>
-              <td class="num">{c.value}</td>
-              <td class="muted unit">{c.unit}</td>
+              <td class="q-result">{q.result}</td>
+              <th scope="row">{q.event}</th>
+              <td class="muted">{q.note}</td>
             </tr>
           ))
         }
       </tbody>
     </table>
-    <p class="footnote">
-      <sup>1</sup> Measured at Leidos, May 2026 to now. Deployed to a private NIST 800-171 Azure environment with
-      Microsoft Entra single sign-on and role-based access.
-    </p>
-  </section>
-
-  <section id="experience" class="block" aria-labelledby="exp-h">
-    <h2 class="sec" id="exp-h">Revision history</h2>
-    <ol class="revs">
-      {
-        experience.map((job, i) => (
-          <li class:list={['rev', { current: i === 0 }]}>
-            <p class="rev-period">{job.period}</p>
-            <div class="rev-body">
-              <h3>
-                {job.role}
-                <span class="rev-org">
-                  {job.org} · {job.place}
-                </span>
-              </h3>
-              <ul class="ticks rev-notes">{job.notes.map((n) => <li>{n}</li>)}</ul>
-            </div>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
-  <section id="qualifications" class="block split" aria-labelledby="qual-h">
-    <div>
-      <h2 class="sec" id="qual-h">Qualifications</h2>
-      <table class="dt quals">
-        <tbody>
-          {
-            qualifications.map((q) => (
-              <tr>
-                <td class="q-result">{q.result}</td>
-                <th scope="row">{q.event}</th>
-                <td class="muted">{q.note}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
-    <div id="about">
-      <h2 class="sec">General description</h2>
-      {about.map((p) => <p>{p}</p>)}
-    </div>
   </section>
 </Base>
 
@@ -206,7 +123,7 @@ const month = (d: Date) =>
       'title title'
       'fa pins';
     gap: 2.25rem var(--gap);
-    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 6vw, 4.5rem);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 3.5rem);
   }
 
   .title-block {
@@ -215,9 +132,6 @@ const month = (d: Date) =>
 
   .fa {
     grid-area: fa;
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: var(--gap);
     align-self: start;
   }
 
@@ -250,36 +164,112 @@ const month = (d: Date) =>
   }
 
   .fa .ticks li {
-    font-size: 0.98rem;
+    font-size: 1.05rem;
+    margin-bottom: 0.7rem;
   }
 
   /* ---- Blocks ---- */
   .block {
-    padding-block: 1.5rem 3.5rem;
-  }
-
-  .sub {
-    max-width: 70ch;
-    margin-bottom: 1.25rem;
+    padding-block: 1.5rem 3rem;
   }
 
   .muted {
     color: var(--ink-2);
   }
 
-  .r {
-    text-align: right;
+  /* Experience */
+  .revs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
-  /* Selection table */
-  .selection .part {
-    font-size: 0.9rem;
+  .rev {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 0.25rem var(--gap);
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .rev:first-child {
+    padding-top: 0.25rem;
+  }
+
+  .rev:last-child {
+    border-bottom-color: var(--rule);
+  }
+
+  .rev-period {
+    font-weight: 650;
+    font-size: 0.92rem;
+    margin: 0;
+    padding-top: 0.2rem;
+  }
+
+  .rev.current .rev-period {
+    color: var(--signal);
+  }
+
+  /* The organization is what a screener scans for, so it leads; the role follows. */
+  .rev h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.45rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+    text-wrap: wrap;
+  }
+
+  .rev-role {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+
+  .rev-notes {
+    max-width: 78ch;
+  }
+
+  .rev-notes li {
+    font-size: 0.98rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .rev-notes li:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Selection table: fixed columns so the function line gets the spare width. */
+  .selection {
+    table-layout: fixed;
+  }
+
+  .selection thead th:nth-child(1) {
+    width: 12rem;
+  }
+
+  .selection thead th:nth-child(3) {
+    width: 8rem;
+  }
+
+  .selection thead th:nth-child(4) {
+    width: 13rem;
   }
 
   .selection .name-cell {
     font-weight: 700;
     font-size: 1.05rem;
     white-space: nowrap;
+  }
+
+  /* Private builds have no sheet to link to: quieter, and free to wrap. */
+  .selection .name-cell.plain {
+    white-space: normal;
+    font-weight: 600;
+    font-size: 0.98rem;
   }
 
   .selection .name-cell a {
@@ -289,17 +279,6 @@ const month = (d: Date) =>
 
   .selection .name-cell a:hover {
     text-decoration-color: currentColor;
-  }
-
-  .selection tr.lead .part {
-    background: var(--signal);
-    color: var(--signal-ink);
-    padding: 0.15rem 0.35rem;
-    margin-left: -0.35rem;
-  }
-
-  .selection .fn-cell {
-    max-width: 30ch;
   }
 
   .selection .status-cell {
@@ -324,130 +303,22 @@ const month = (d: Date) =>
     font-weight: 700;
   }
 
-  .selection .stack-cell,
-  .selection .date-cell {
+  .selection .stack-cell {
     font-size: 0.88rem;
-  }
-
-  .selection .date-cell {
-    white-space: nowrap;
   }
 
   .selection th[scope='row'] {
     text-align: left;
   }
 
-  /* Also built */
-  .also-h {
-    margin-top: 2.75rem;
-  }
-
-  .also th[scope='row'] {
-    text-align: left;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  .also td {
-    max-width: 52ch;
-  }
-
-  .also .muted {
-    font-size: 0.88rem;
-    max-width: 22ch;
-  }
-
-  /* Characteristics */
-  .chars th[scope='row'] {
-    font-weight: 600;
-    text-align: left;
-  }
-
-  .chars .num {
-    font-size: 1.15rem;
-    font-stretch: 110%;
-    font-weight: 750;
-  }
-
-  .chars .unit {
-    width: 6rem;
-  }
-
-  .cond-m {
-    display: none;
-  }
-
-  /* Revision history */
-  .revs {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .rev {
-    display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr);
-    gap: 0.25rem var(--gap);
-    padding-block: 1.25rem;
-    border-bottom: 1px solid var(--hair);
-  }
-
-  .rev:last-child {
-    border-bottom-color: var(--rule);
-  }
-
-  .rev-period {
-    font-weight: 650;
-    font-size: 0.92rem;
-    margin: 0;
-    padding-top: 0.15rem;
-  }
-
-  .rev.current .rev-period {
-    color: var(--signal);
-  }
-
-  .rev h3 {
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-bottom: 0.6rem;
-  }
-
-  .rev-org {
-    display: block;
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--ink-2);
-    margin-top: 0.15rem;
-  }
-
-  .rev-notes {
-    max-width: 72ch;
-  }
-
-  .rev-notes li {
-    font-size: 0.98rem;
-  }
-
-  .rev-notes li:last-child {
-    margin-bottom: 0;
-  }
-
-  /* Qualifications + description */
-  .split {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: var(--gap);
+  /* Awards */
+  .quals {
+    max-width: 46rem;
   }
 
   .quals td,
   .quals th {
-    padding-block: 0.6rem;
-  }
-
-  .quals tr:first-child td,
-  .quals tr:first-child th {
-    border-top: 1px solid var(--rule);
+    padding-block: 0.55rem;
   }
 
   .quals th {
@@ -460,10 +331,6 @@ const month = (d: Date) =>
     font-stretch: 110%;
     white-space: nowrap;
     width: 7rem;
-  }
-
-  #about p {
-    max-width: 62ch;
   }
 
   /* ---- Responsive ---- */
@@ -479,11 +346,6 @@ const month = (d: Date) =>
 
     .rev {
       grid-template-columns: 9rem minmax(0, 1fr);
-    }
-
-    .split {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2.5rem;
     }
   }
 
@@ -507,9 +369,9 @@ const month = (d: Date) =>
 
     .selection tr {
       display: grid;
-      grid-template-columns: auto 1fr auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: 0.2rem 0.75rem;
-      padding-block: 0.9rem;
+      padding-block: 0.8rem;
       border-bottom: 1px solid var(--hair);
     }
 
@@ -523,93 +385,22 @@ const month = (d: Date) =>
       border: 0 !important;
     }
 
-    .selection .part-cell {
+    .selection .name-cell,
+    .selection .name-cell.plain {
       grid-column: 1;
       grid-row: 1;
-      align-self: center;
+      white-space: normal;
     }
 
-    .selection .name-cell {
+    .selection .status-cell {
       grid-column: 2;
-      grid-row: 1;
-    }
-
-    .selection .date-cell {
-      grid-column: 3;
       grid-row: 1;
       align-self: center;
     }
 
     .selection .fn-cell,
-    .selection .status-cell,
     .selection .stack-cell {
       grid-column: 1 / -1;
-      max-width: none;
-    }
-
-    .selection .status-cell {
-      white-space: normal;
-    }
-
-    .fa {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1.5rem;
-    }
-
-    /* Also-built table becomes stacked entries. */
-    .also thead {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-
-    .also,
-    .also tbody,
-    .also tr,
-    .also td,
-    .also th {
-      display: block;
-    }
-
-    .also tr {
-      padding-block: 0.8rem;
-      border-bottom: 1px solid var(--hair);
-    }
-
-    .also tbody tr:first-child {
-      border-top: 1px solid var(--rule);
-    }
-
-    .also td,
-    .also th {
-      padding: 0;
-      border: 0 !important;
-      max-width: none;
-    }
-
-    .also th[scope='row'] {
-      white-space: normal;
-      margin-bottom: 0.2rem;
-    }
-
-    .also .muted {
-      margin-top: 0.25rem;
-      max-width: none;
-    }
-
-    .chars thead th:nth-child(2),
-    .chars td:nth-child(2) {
-      display: none;
-    }
-
-    .cond-m {
-      display: block;
-      font-weight: 400;
-      font-size: 0.85rem;
-      color: var(--ink-2);
-      margin-top: 0.1rem;
     }
   }
 
@@ -618,12 +409,8 @@ const month = (d: Date) =>
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .chars .unit {
-      width: auto;
-    }
-
-    .dt td,
-    .dt th {
+    .quals td,
+    .quals th {
       padding-inline: 0.5rem;
     }
   }

@@ -40,7 +40,7 @@ The frontmatter is validated at build time (`src/content.config.ts`) — a typo 
 
 | What | Where |
 | --- | --- |
-| Name, features, pins, measured results, experience, honors, about | `src/data/profile.ts` |
+| Name, features, pins, experience, awards, private builds | `src/data/profile.ts` |
 | Colors, fonts, tables | `src/styles/global.css` (rules in `DESIGN.md`) |
 | Header, footer, meta tags | `src/layouts/Base.astro` |
 

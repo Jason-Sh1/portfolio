@@ -28,7 +28,7 @@ A CS student at the University of Maryland whose work is already in production: 
 
 - No graduation year and no GPA anywhere on the site, by design.
 - No downloadable résumé on the site (removed deliberately).
-- Featured projects (in order): Chest Route, Interview Prep, Throughline, Order Book, Job Queue, Memory Allocator, PortPulse, Agent Labs, PrepSync AI, Clarity Cash. An "Also built" table lists evalkit, the UMD course data MCP server, the hackathon judging platform and Sourced, one line each with no metrics. Jarvis is private and stays off the site.
+- Featured projects (in order): Chest Route, Interview Prep, Throughline, Order Book, Job Queue, Memory Allocator, PortPulse, Agent Labs, PrepSync AI, Clarity Cash. The last rows of the same table list evalkit, the UMD course data MCP server, the hackathon judging platform and Sourced, marked Private, one line each with no metrics. Jarvis is private and stays off the site.
 - Interview Prep and Throughline are in progress; describe them that way. Order Book, Job Queue, Memory Allocator and the Also-built projects live in private repositories: never link them; quote only figures from each repo's RESULTS.md, with the measurement conditions.
 - Chest Route visit figures come from the repo's `stats` branch and its `docs/career/facts.md`. Say "visits", never "players" or "users", and never "optimal" routes.
 - Keep almost no client-side JavaScript; content must read fine without JS.
@@ -36,7 +36,7 @@ A CS student at the University of Maryland whose work is already in production: 
 ## Brand Commitments
 
 - Name: Jason Shi. Contact: jshi1213@umd.edu, linkedin.com/in/shi-j, github.com/Jason-Sh1.
-- Voice: plain, specific, measured. Use real numbers from the résumé, no hype adjectives, first person in the About section.
+- Voice: plain, specific, measured. Use real numbers from the résumé, no hype adjectives. Keep the home page short: one line per entry.
 
 ## Evidence on Hand
 

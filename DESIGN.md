@@ -193,9 +193,9 @@ One family: **Archivo Variable**, self-hosted, using both axes (weight 100–900
 ## Layout
 
 - The page column is 74rem max, with fluid gutters (`clamp(1.25rem, 4vw, 3rem)`).
-- Home order: front page (title, Features | Applications, Pin configuration) → Selected work (selection table) → Measured characteristics → Revision history (experience) → Qualifications | General description → Contact footer.
+- Home order: front page (title, Features, Pin configuration) → Experience → Selected work (selection table, private builds as its last rows) → Awards → Contact footer. The home page is built to be scanned in under a minute: one short line per entry, and nothing said twice.
 - Project sheet order: header (crumb, title + part tag, summary, stack chips, repo link) → Features | Specifications → Functional block diagram → Detailed description (markdown) → Next datasheet.
-- Breakpoints: 1000px (the front page stacks and the pins drop below Features), 860px (the selection table becomes stacked entries, the block diagram goes vertical, two-column pairs stack), 560px (revisions go to one column).
+- Breakpoints: 1000px (the front page stacks and the pins drop below Features), 860px (the selection table becomes stacked entries, the block diagram goes vertical, two-column pairs stack), 560px (experience entries go to one column).
 
 ## Elevation & Depth
 
@@ -211,7 +211,7 @@ Square corners everywhere (radius 0). The only curves are the DIP package notch,
 - **Pin configuration:** a DIP-8 grid with labels, legs, and a chip body. Pins 1–4 run down the left and 5–8 up the right. On hover or focus, the leg fills with signal and the label turns signal. On load, the legs seat into the package (520ms, staggered 45ms, expo-out). This is the site's only entrance motion, and it is disabled under reduced motion.
 - **Data table (`.dt`):** ruled, with no zebra striping. Row headers are weight 600 in body case; numbers are right-aligned.
 - **Selection table:** Part | Project | Function | Status | Stack | Date. The lead row's part number gets the signal tag. An award replaces the status, in ink at weight 700.
-- **Revision history:** period | role + org · place, with tick-list notes. The current entry's period is in signal.
+- **Experience:** period | organization, then role, with one to three short tick-list notes. The current entry's period is in signal.
 - **Block diagram:** lettered stages (A, B, C...) as 1.5px-ruled boxes on the wash canvas, joined by masked arrows. The final stage takes a heavier 2.5px rule.
 - **Tick list:** a 0.45rem × 2px signal dash as the bullet.
 - **Spec chips:** a 1px hair outline with condensed 600 text. Used for stack tags only.
