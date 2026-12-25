@@ -1,0 +1,87 @@
+---
+// How a project works, in order: one mark per stage on a single line.
+interface Props {
+  steps: { label: string; detail?: string }[];
+}
+const { steps } = Astro.props;
+---
+
+<ol style={`--n:${steps.length}`}>
+  {
+    steps.map((s) => (
+      <li>
+        <span class="label">{s.label}</span>
+        {s.detail && <span>{s.detail}</span>}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  ol {
+    display: grid;
+    grid-template-columns: repeat(var(--n), 1fr);
+  }
+
+  li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.15rem;
+    padding: 2.5rem 1.25rem 0 0;
+  }
+
+  /* The mark, and the line to the next one. */
+  li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 0.5625rem;
+    left: 1.75rem;
+    right: 0.5rem;
+    height: 2px;
+    background: currentColor;
+  }
+
+  .label {
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  @media (max-width: 860px) {
+    ol {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    li {
+      padding: 0 0 1.75rem 2.5rem;
+    }
+
+    li:last-child {
+      padding-bottom: 0;
+    }
+
+    li::before {
+      top: 0.1rem;
+    }
+
+    li:not(:last-child)::after {
+      top: 1.85rem;
+      bottom: 0.4rem;
+      left: 0.5625rem;
+      right: auto;
+      width: 2px;
+      height: auto;
+    }
+  }
+</style>

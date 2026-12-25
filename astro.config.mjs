@@ -6,4 +6,5 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://jasonshi.vercel.app',
   integrations: [sitemap()],
+  devToolbar: { enabled: false },
 });

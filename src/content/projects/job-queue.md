@@ -1,6 +1,6 @@
 ---
 title: Job Queue
-code: JQ-1
+tone: mint
 date: 2026-10-31
 order: 5
 function: PostgreSQL-backed job queue in Go, tested under injected failures
@@ -8,11 +8,11 @@ summary: A job queue in Go on PostgreSQL that keeps working under load and under
 status: Complete
 tags: [Go, PostgreSQL, Docker Compose, Prometheus, Grafana, k6]
 features:
-  - Job claims with SELECT … FOR UPDATE SKIP LOCKED, so two workers never take the same job
+  - Job claims with SELECT … FOR UPDATE SKIP LOCKED, so two workers never claim the same job at the same moment
   - At-least-once delivery with idempotency keys, leases renewed by heartbeat, and a reaper that re-queues expired jobs
   - Retries with exponential backoff and full jitter, a dead-letter queue, and backpressure (HTTP 429 with Retry-After)
   - Runtime switches that crash a worker, add latency, fail jobs, or drop the database, with Prometheus metrics and a Grafana dashboard
-  - A polite web crawler as the demo workload, against a bundled 2,000-page local test site
+  - A polite web crawler as the demo workload, against a bundled local test site
 specs:
   - { label: Throughput, value: "2,308–2,397 jobs/s with 1 worker process, 3,592–3,768 with 8 (8 concurrent jobs each)" }
   - { label: Lost jobs, value: "0 in every scaling and failure run" }
@@ -32,7 +32,7 @@ Most queue demos only show the happy path. This one is measured on the unhappy o
 
 ## What the failure runs showed
 
-When a worker was killed mid-job, its 7 orphaned jobs were re-queued within 10.31 seconds and re-run within 14.80. During the database outage, the longest gap between two completed jobs was 8.35 seconds, the length of the pause, and the completion rate recovered fully afterward. Over the flaky-job run, 17,849 retries across 13,786 jobs produced no unexpected dead letters. A graceful shutdown exited in 2 seconds with no job left running. No run lost a job.
+When a worker was killed mid-job, its 7 orphaned jobs were re-queued within 10.31 seconds and re-run within 14.80. During the database outage, the longest gap between two completed jobs was 8.35 seconds, the length of the pause, and the completion rate recovered fully afterward. Over the flaky-job run, 17,849 retries across 13,786 jobs produced no unexpected dead letters. A graceful shutdown exited in 2 seconds with no job left running. No run lost a job. Eleven pages were fetched twice across the failure runs, which at-least-once delivery allows.
 
 ## Honest about the setup
 

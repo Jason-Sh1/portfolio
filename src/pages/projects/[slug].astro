@@ -1,7 +1,17 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import BlockDiagram from '../../components/BlockDiagram.astro';
+import Steps from '../../components/Steps.astro';
+import Dots from '../../components/Dots.astro';
+import SystemsFigure from '../../components/SystemsFigure.astro';
+import route from '../../assets/shots/chest-route-route.webp';
+import routePhone from '../../assets/shots/chest-route-phone.webp';
+import mock from '../../assets/shots/interview-prep-mock.webp';
+import mockPhone from '../../assets/shots/interview-prep-phone.webp';
+import story from '../../assets/shots/throughline-story.webp';
+import storyPhone from '../../assets/shots/throughline-phone.webp';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
@@ -13,314 +23,385 @@ export async function getStaticPaths() {
   }));
 }
 
+/** Real screens, captured from the running app. A project without one can use a drawn figure below. */
+const shots: Record<string, { wide: ImageMetadata; phone?: ImageMetadata; alt: string; caption: string }> = {
+  'chest-route': {
+    wide: route,
+    phone: routePhone,
+    alt: 'One route in Chest Route: 39 numbered chest spots joined by a yellow line across a harbour town, with walking directions beside the map.',
+    caption: 'One player’s route: 39 chest spots in a planned 3 minutes 17 seconds.',
+  },
+  'interview-prep': {
+    wide: mock,
+    phone: mockPhone,
+    alt: 'A mock interview: the candidate explains a hash map approach, then the interviewer says the examples pass and asks about edge cases.',
+    caption:
+      'A mock interview running on my computer, in the offline mode with a scripted interviewer. With an API key, Claude asks the questions.',
+  },
+  throughline: {
+    wide: story,
+    phone: storyPhone,
+    alt: 'A Throughline story: three short paragraphs with numbered sources, above a dot chart of how many outlets covered it, by bias rating.',
+    caption: 'A story from the first edition the pipeline built, on 26 October 2026, before the fact check existed.',
+  },
+};
+
+const team: Record<string, { hours: number; people: number }> = {
+  portpulse: { hours: 36, people: 4 },
+  'clarity-cash': { hours: 24, people: 4 },
+};
+
+const notes = {
+  'order-book': 'Operations finished in one microsecond on the same mixed order stream: my book above, a std::map book below.',
+  'job-queue': 'One crash run on one laptop. Most of the wait is the 10-second lease running out.',
+  'memory-allocator':
+    'Speed against glibc, one line per trace. The two longest lines owe most of their length to how glibc trims its heap: with trimming off they shrink to 1.1× and 1.2×.',
+};
+
 const { project, next } = Astro.props;
-const { title, code, date, summary, status, award, team, tags, github, demo, features, specs, pipeline } =
+const { title, date, period, summary, status, award, team: who, tags, github, demo, features, specs, pipeline, tone } =
   project.data;
 const { Content } = await render(project);
 
-const month = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-const rows = [
-  { label: 'Status', value: status },
-  ...(award ? [{ label: 'Result', value: award }] : []),
-  ...(team ? [{ label: 'Team', value: team }] : []),
-  { label: 'Date', value: month },
-  ...specs,
-];
+const when = period ?? date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const facts = [award, who, status === 'Hackathon build' && award ? undefined : status, when].filter(Boolean);
+const shot = shots[project.id];
+const sys = (['order-book', 'job-queue', 'memory-allocator'] as const).find((s) => s === project.id);
+const sprint = team[project.id];
 ---
 
-<Base title={`${title} (${code}) · Jason Shi`} description={summary} part={code}>
+<Base title={`${title}, by Jason Shi`} description={summary} tone={tone}>
   <article>
-    <header class="head">
-      <p class="crumb"><a href="/#work">All projects</a></p>
-      <div class="title-row">
-        <h1>{title}</h1>
-        <span class="code part">{code}</span>
+    <header class={tone}>
+      <div class="wrap top">
+        <h1 class="h-xl">{title}</h1>
+        <div class="intro">
+          <p class="lead">{summary}</p>
+          {
+            (github || demo) && (
+              <p class="go">
+                {demo && <a href={demo}>Open {new URL(demo).hostname}</a>}
+                {github && <a href={github}>Read the code</a>}
+              </p>
+            )
+          }
+        </div>
+        <ul class="facts">{facts.map((f) => <li>{f}</li>)}</ul>
       </div>
-      <p class="summary">{summary}</p>
-      <div class="meta">
-        <ul class="stack" aria-label="Stack">{tags.map((t) => <li>{t}</li>)}</ul>
-        <p class="links">
-          {github && <a href={github}>Repository</a>}
-          {demo && <a href={demo}>Live site</a>}
-          {!github && !demo && <span class="muted">No public repository</span>}
-        </p>
-      </div>
+
+      {
+        shot && (
+          <figure class="wrap shot">
+            <Image
+              class:list={{ 'only-wide': shot.phone }}
+              src={shot.wide}
+              alt={shot.alt}
+              widths={[700, 1100, 1600, 2240]}
+              sizes="(max-width: 860px) 92vw, 80rem"
+              quality={82}
+              loading="eager"
+            />
+            {shot.phone && (
+              <Image class="only-phone" src={shot.phone} alt={shot.alt} widths={[390, 780]} sizes="92vw" quality={82} loading="eager" />
+            )}
+            <figcaption>{shot.caption}</figcaption>
+          </figure>
+        )
+      }
+      {
+        sys && (
+          <div class="wrap drawn">
+            <SystemsFigure id={sys} />
+            <p>{notes[sys]}</p>
+          </div>
+        )
+      }
+      {
+        sprint && (
+          <div class="wrap sprint">
+            <div class="crew">
+              <Dots n={sprint.people} cols={4} shape="person" label={`${sprint.people} people`} />
+            </div>
+            <div class="hours">
+              <Dots n={sprint.hours} cols={12} label={`${sprint.hours} hours, one dot each`} />
+            </div>
+            <p>
+              {sprint.people} people, {sprint.hours} hours
+            </p>
+          </div>
+        )
+      }
     </header>
 
-    <section class="pair">
-      <div>
-        <h2 class="sec">Features</h2>
-        <ul class="ticks feats">{features.map((f) => <li>{f}</li>)}</ul>
-      </div>
-      <div>
-        <h2 class="sec">Specifications</h2>
-        <table class="dt specs">
-          <tbody>
+    <div class="wrap body">
+      <section>
+        <h2 class="h-m">What it does</h2>
+        <ul class="does">{features.map((f) => <li>{f}</li>)}</ul>
+      </section>
+
+      <section class="steps">
+        <h2 class="h-m">How it works</h2>
+        <Steps steps={pipeline} />
+      </section>
+
+      <section class="split">
+        <div class="prose"><Content /></div>
+        <div class="numbers">
+          <h2 class="h-m">Details</h2>
+          <dl>
             {
-              rows.map((r) => (
-                <tr>
-                  <th scope="row">{r.label}</th>
-                  <td class:list={{ hot: r.value === 'In progress', strong: r.label === 'Result' }}>{r.value}</td>
-                </tr>
+              specs.map((s) => (
+                <div>
+                  <dt>{s.label}</dt>
+                  <dd>{s.value}</dd>
+                </div>
               ))
             }
-          </tbody>
-        </table>
+            <div>
+              <dt>Built with</dt>
+              <dd>{tags.join(', ')}</dd>
+            </div>
+          </dl>
+          {!github && <p class="private">{status === 'Hackathon build' ? 'There is no public code.' : 'The repository is private.'}</p>}
+        </div>
+      </section>
+    </div>
+
+    <nav class={next.data.tone} aria-label="Next project">
+      <div class="wrap next">
+        <a class="h-l" href={`/projects/${next.id}/`}>{next.data.title}</a>
+        <p class="lead">Next project: {next.data.function}</p>
+        <p><a href="/#work">Back to all work</a></p>
       </div>
-    </section>
-
-    <section class="diagram-block">
-      <h2 class="sec">Functional block diagram</h2>
-      <BlockDiagram stages={pipeline} title={title} />
-    </section>
-
-    <section class="detail">
-      <h2 class="sec">Detailed description</h2>
-      <div class="prose">
-        <Content />
-      </div>
-    </section>
-
-    <nav class="next" aria-label="Next project">
-      <a href={`/projects/${next.id}/`}>
-        <span class="next-t">
-          <span class="part">{next.data.code}</span>
-          {next.data.title}
-          <svg class="next-arrow" viewBox="0 0 32 16" aria-hidden="true">
-            <path d="M0 8h28" stroke="currentColor" stroke-width="2" fill="none"></path>
-            <path d="M22 2l8 6-8 6" stroke="currentColor" stroke-width="2" fill="none"></path>
-          </svg>
-        </span>
-      </a>
     </nav>
   </article>
 </Base>
 
 <style>
-  .head {
-    padding-block: 2rem 2.5rem;
+  header {
+    padding-bottom: clamp(3rem, 6vw, 5.5rem);
   }
 
-  .crumb {
-    font-size: 0.85rem;
-    font-weight: 600;
-    font-stretch: 85%;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 2rem;
-  }
-
-  .crumb a {
-    text-decoration: none;
-  }
-
-  .crumb a::before {
-    content: '';
-    display: inline-block;
-    width: 0.9rem;
-    height: 2px;
-    background: currentColor;
-    margin-right: 0.5rem;
-    vertical-align: 0.3em;
-  }
-
-  .title-row {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-    margin-bottom: 1rem;
+  .top {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 1.5rem clamp(2rem, 6vw, 6rem);
+    padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem);
   }
 
   h1 {
-    font-size: clamp(2.75rem, 8vw, 5.25rem);
-    font-stretch: 125%;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 0.95;
+    grid-column: 1 / -1;
   }
 
-  .code {
-    background: var(--signal);
-    color: var(--signal-ink);
-    font-size: clamp(1rem, 2vw, 1.35rem);
-    padding: 0.25rem 0.5rem 0.2rem;
-    transform: translateY(-0.4em);
-  }
-
-  .summary {
-    font-size: clamp(1.1rem, 2vw, 1.3rem);
-    line-height: 1.45;
-    max-width: 62ch;
-    margin-bottom: 1.5rem;
-  }
-
-  .meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.75rem 2rem;
-    border-top: 1px solid var(--hair);
-    padding-top: 0.85rem;
-  }
-
-  .stack {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 0.4rem;
-    margin: 0;
-    padding: 0;
-  }
-
-  .stack li {
-    font-size: 0.8rem;
-    font-weight: 600;
-    font-stretch: 90%;
-    border: 1px solid var(--hair);
-    padding: 0.15rem 0.5rem;
-  }
-
-  .links {
-    display: flex;
-    gap: 1.25rem;
-    margin: 0;
-    font-weight: 650;
-  }
-
-  .links a {
-    text-decoration-color: var(--ink);
-    text-decoration-thickness: 2px;
-  }
-
-  .muted {
-    color: var(--ink-2);
-  }
-
-  .pair {
+  .facts {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--gap);
-    padding-bottom: 3rem;
+    align-content: start;
+    gap: 0.35rem;
+    font-weight: 500;
   }
 
-  .feats li {
-    margin-bottom: 0.75rem;
+  .intro {
+    max-width: 40em;
   }
 
-  .specs th {
-    font-size: 0.78rem;
-    font-stretch: 78%;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    width: 38%;
-    white-space: normal;
-    vertical-align: top;
-    padding-top: 0.75rem;
+  .go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
+    margin-top: 1rem;
+    font-weight: 500;
   }
 
-  .specs tr:first-child th,
-  .specs tr:first-child td {
-    border-top: 1px solid var(--rule);
+  .go a,
+  .next p a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
 
-  .specs tbody tr:last-child th {
-    border-bottom-color: var(--rule);
+  .shot {
+    margin-block: 0;
   }
 
-  .specs td {
-    font-weight: 550;
+  .shot img {
+    width: 100%;
+    border-radius: 0.6rem;
   }
 
-  .specs td.strong {
-    font-weight: 700;
+  .only-phone {
+    display: none;
   }
 
-  .specs td.hot {
-    color: var(--signal);
-    font-weight: 700;
+  figcaption {
+    margin-top: 1rem;
+    max-width: 38em;
   }
 
-  .diagram-block {
-    padding-bottom: 3rem;
+  .drawn {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    align-items: end;
+    gap: 2rem clamp(2rem, 6vw, 6rem);
   }
 
-  .detail {
-    padding-bottom: 3rem;
+  .drawn :global(svg) {
+    max-width: 42rem;
+  }
+
+  .drawn p {
+    max-width: 30em;
+  }
+
+  /* The figure is drawn for a third of the page; at this size its labels need less. */
+  @media (min-width: 861px) {
+    .drawn :global(text) {
+      font-size: 6.5px;
+    }
+  }
+
+  .sprint {
+    display: grid;
+    grid-template-columns: 1fr 2.6fr;
+    align-items: end;
+    gap: 1.25rem 3rem;
+  }
+
+  .sprint p {
+    grid-column: 1 / -1;
+    font-weight: 500;
+  }
+
+  .body {
+    display: grid;
+    gap: clamp(4rem, 8vw, 7rem);
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .body > section {
+    min-width: 0;
+  }
+
+  .does {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem clamp(2rem, 6vw, 6rem);
+    margin-top: 1.75rem;
+  }
+
+  .does li {
+    position: relative;
+    max-width: 34em;
+    padding-left: 1.75rem;
+  }
+
+  .does li::before {
+    content: '';
+    position: absolute;
+    top: 0.45em;
+    left: 0;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .steps h2 {
+    margin-bottom: 2.25rem;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 4rem clamp(2rem, 6vw, 6rem);
+    align-items: start;
   }
 
   .prose {
-    max-width: 68ch;
+    max-width: 38em;
   }
 
   .prose :global(h2) {
-    font-size: 1.3rem;
-    font-weight: 700;
-    margin-block: 2rem 0.6rem;
+    margin: 3rem 0 0.9rem;
+    font-size: clamp(1.625rem, 1.35rem + 1.1vw, 2.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
   }
 
-  .prose :global(h2:first-child) {
-    margin-top: 0;
+  .prose > :global(p + p),
+  .prose :global(ul) {
+    margin-top: 1rem;
   }
 
   .prose :global(ul) {
-    padding-left: 1.25rem;
+    padding-left: 1.2em;
+    list-style: disc;
   }
 
-  .prose :global(li) {
-    margin-bottom: 0.5rem;
+  .prose :global(li + li) {
+    margin-top: 0.6rem;
   }
 
-  .prose :global(li::marker) {
-    color: var(--signal);
+  .prose :global(strong),
+  dt {
+    font-weight: 600;
   }
 
-  .next a {
+  .prose :global(code) {
+    font: 0.86em ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+  }
+
+  dl {
     display: grid;
-    gap: 0.35rem;
-    padding: 1.25rem 0 1.5rem;
-    border-top: 2px solid var(--rule);
-    text-decoration: none;
+    gap: 1.1rem;
+    margin: 1.5rem 0 0;
   }
 
-  .next-t {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    font-size: clamp(1.6rem, 4vw, 2.5rem);
-    font-weight: 750;
-    font-stretch: 115%;
-    letter-spacing: -0.02em;
+  dd {
+    margin: 0;
+    font-variant-ligatures: none; /* Jost joins "--" into a dash */
   }
 
-  .next-arrow {
-    width: 0.9em;
-    height: 0.45em;
-    align-self: center;
-    transition: translate 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  .private {
+    margin-top: 1.5rem;
   }
 
-  .next a:hover .next-arrow {
-    translate: 0.2em 0;
+  .next {
+    padding-block: clamp(3rem, 6vw, 5rem);
   }
 
-  .next-t .part {
-    font-size: 0.5em;
-    color: var(--signal);
+  .next a.h-l {
+    font-weight: 560;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    text-decoration-thickness: 0.045em;
+    text-underline-offset: 0.12em;
   }
 
-  .next a:hover .next-t {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.15em;
+  .next .lead {
+    margin-block: 1rem 0.75rem;
   }
 
   @media (max-width: 860px) {
-    .pair {
+    .top,
+    .drawn,
+    .does,
+    .split {
       grid-template-columns: minmax(0, 1fr);
-      gap: 2.5rem;
+    }
+
+    .sprint {
+      grid-template-columns: 6rem minmax(0, 1fr);
+      gap: 1.25rem 1.75rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .only-wide {
+      display: none;
+    }
+
+    .only-phone {
+      display: block;
     }
   }
 </style>
