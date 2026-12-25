@@ -15,8 +15,8 @@ features:
   - Travel time that counts swim-deep water at the game's swim speed and adds an estimated cost for each metre of height
   - A daily GitHub Action that archives the site's visit figures, so every traffic number has a record behind it
 specs:
-  - { label: Visits, value: "23,653 from 136 countries (7 Nov to 3 Dec 2026)" }
-  - { label: Busiest day, value: "2,373 visits (15 Nov 2026)" }
+  - { label: Visits, value: "33,593 from 144 countries (7 Nov to 23 Dec 2026)" }
+  - { label: Busiest day, value: "6,057 visits (5 Dec 2026)" }
   - { label: Tests, value: "1,368 unit tests, 55 browser tests in 4 profiles (v4.27)" }
   - { label: Routable chests, value: "931 (patch 43.10)" }
   - { label: Patch 43.10 rebuild, value: "Live 4.5 hours after the game update" }

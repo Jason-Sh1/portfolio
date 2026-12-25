@@ -24,7 +24,7 @@ export const revision = new Date().toISOString().slice(0, 7);
 export const features = [
   'Full stack: Python, TypeScript, FastAPI, React, PostgreSQL',
   'Software in production at Leidos, used by 30+ people and backed by 1,600+ tests',
-  'Chest Route: a live web tool with 23,000+ visits from 136 countries in four weeks',
+  'Chest Route: a live web tool with 33,000+ visits from 144 countries in under seven weeks',
   'Systems code in C++, C and Go: a matching engine, a memory allocator, a job queue',
   'Builds with AI: Claude Code, the Claude API, agent harnesses and evals',
   '1st Place, AWS GenAI Innovation Hackathon',
