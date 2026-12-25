@@ -13,7 +13,7 @@ There is no test suite. The build validates the content, and a script checks the
 npm run build
 ```
 
-Pass: `12 page(s) built` (home, 404 and one page per project) and `Complete!`. A wrong field in a project's markdown fails here. About 5 seconds.
+Pass: `11 page(s) built` (home, 404 and one page per project) and `Complete!`. A wrong field in a project's markdown fails here. About 5 seconds.
 
 ## Before a pull request
 
@@ -22,7 +22,7 @@ npm run build
 node .claude/skills/verify/check.mjs --external --shots <a folder outside the repo>
 ```
 
-Pass: `OK: 12 pages, 7 widths, both themes, no problems`. About 40 seconds. It needs Chrome installed, and it serves `dist/` itself. It checks every page for:
+Pass: `OK: 11 pages, 7 widths, both themes, no problems`. About 40 seconds. It needs Chrome installed, and it serves `dist/` itself. It checks every page for:
 
 - console errors, images that don't load, sideways scrolling (320 to 1920 px)
 - WCAG 2.2 A and AA rules with axe, contrast included, at 390 and 1440 px in both themes

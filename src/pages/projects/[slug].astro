@@ -5,7 +5,6 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Steps from '../../components/Steps.astro';
 import Dots from '../../components/Dots.astro';
-import AgentRun from '../../components/AgentRun.astro';
 import SystemsFigure from '../../components/SystemsFigure.astro';
 import route from '../../assets/shots/chest-route-route.webp';
 import routePhone from '../../assets/shots/chest-route-phone.webp';
@@ -129,13 +128,6 @@ const sprint = team[project.id];
             <p>
               {sprint.people} people, {sprint.hours} hours
             </p>
-          </div>
-        )
-      }
-      {
-        project.id === 'agent-labs' && (
-          <div class="wrap drawn-wide">
-            <AgentRun />
           </div>
         )
       }

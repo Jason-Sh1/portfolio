@@ -16,7 +16,7 @@ features:
   - Travel time that counts swim-deep water at the game’s swim speed and adds an estimated cost for each metre of height
   - A daily GitHub Action that archives the site’s visit figures, so every traffic number has a record behind it
 specs:
-  - { label: Visits, value: "32,076 from more than 140 countries (7 Nov to 5 Dec 2026)" }
+  - { label: Visits, value: "33,593 from 144 countries (7 Nov to 23 Dec 2026), 32,076 of them during the hunt" }
   - { label: Busiest day, value: "6,057 visits (5 Dec 2026, the last day of the hunt)" }
   - { label: Tests, value: "1,381 unit tests, 56 browser tests in 4 profiles (v4.28)" }
   - { label: Routable chests, value: "931 (patch 43.10)" }

@@ -28,9 +28,9 @@ A CS student at the University of Maryland whose work is already in production: 
 
 - No graduation year and no GPA anywhere on the site, by design.
 - No downloadable résumé on the site (removed deliberately).
-- Featured projects (in order): Chest Route, Interview Prep, Throughline, Order Book, Job Queue, Memory Allocator, PortPulse, Agent Labs, PrepSync AI, Clarity Cash. A closed "Four more, in private repositories" list on the home page holds evalkit, the UMD course data MCP server, the hackathon judging platform and Sourced, one line each with no metrics. Jarvis is private and stays off the site.
+- Featured projects (in order): Chest Route, Interview Prep, Throughline, Order Book, Job Queue, Memory Allocator, PortPulse, PrepSync AI, Clarity Cash. A closed "Four more, in private repositories" list on the home page holds evalkit, the UMD course data MCP server, the hackathon judging platform and Sourced, one line each with no metrics. Jarvis is private and stays off the site.
 - Interview Prep and Throughline are in progress and not deployed; describe them that way. Order Book, Job Queue, Memory Allocator and the Also-built projects live in private repositories: never link them; quote only figures from each repo's RESULTS.md, with the measurement conditions.
-- Chest Route's hunt ended on 5 December 2026 and the site is an archive; its numbers are final. The page keeps the Epic Games disclaimer. The daily counts behind the hero are in `src/data/visits.ts`.
+- Chest Route's hunt ended on 5 December 2026 and the site is an archive that still gets a few visits. The home page counts the hunt only (7 Nov to 5 Dec). The page keeps the Epic Games disclaimer. The daily counts behind the hero are in `src/data/visits.ts`.
 - Chest Route visit figures come from the repo's `stats` branch and its `docs/career/facts.md`. Say "visits", never "players" or "users", and never "optimal" routes.
 - Keep almost no client-side JavaScript; content must read fine without JS.
 
@@ -46,9 +46,9 @@ A CS student at the University of Maryland whose work is already in production: 
 - Campus Coders Crew: SWE then technical lead of 6 developers; Thai Student Association site for 700+ members.
 - Honors: 1st Place AWS GenAI Innovation Hackathon (PrepSync AI), 2nd Place Google Build With AI, 4th Place Bitcamp Advanced Data Science track (PortPulse), Presidential Scholar, Humana Early ID Program, Databricks BrickFest.
 - Smithsonian National Air and Space Museum: Museum Aid, 2023 to 2026.
-- Chest Route (Nov to Dec 2026): archived at https://chestroute.com; 32,076 visits from more than 140 countries, 7 Nov to 5 Dec 2026, busiest day 6,057 (5 Dec); 1,381 unit tests and 56 browser tests (v4.28); built by directing AI coding agents. Repo private.
+- Chest Route (Nov to Dec 2026): archived at https://chestroute.com; 33,593 visits from 144 countries, 7 Nov to 23 Dec 2026, of which 32,076 during the hunt (to 5 Dec); busiest day 6,057 (5 Dec); 1,381 unit tests and 56 browser tests (v4.28); built by directing AI coding agents. Repo private.
 - Systems projects (private repos, laptop measurements in WSL2): cpp-order-book (55–56 M mixed ops/s, 2.6–2.7× a std::map book, p50 24–25 ns), concurrent-job-queue (2,308–2,397 jobs/s with 1 worker process, 3,592–3,768 with 8; 0 lost jobs in chaos runs), c-memory-allocator (v2 faster than glibc on 6 of 10 traces).
-- Public repos: interview-prep, Throughline, agent-labs, Bitcamp-2026 (PortPulse), aforti1/clarity-cash.
+- Public repos: interview-prep, Throughline, Bitcamp-2026 (PortPulse), aforti1/clarity-cash.
 - Real captures in `src/assets/shots/`: chestroute.com, and Interview Prep and Throughline running locally (the interviewer in the Interview Prep shot is its scripted offline mode).
 - Absent: no testimonials, and no screenshots of the other projects. The only live demo URL is chestroute.com. Do not invent any of these.
 

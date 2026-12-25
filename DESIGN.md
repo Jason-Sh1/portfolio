@@ -85,7 +85,6 @@ Jost for everything: headings at 560, labels at 500, text at 400. Sentence case 
 | `Dots.astro` | `n` dots, cells or people, the first `on` of them solid |
 | `SystemsFigure.astro` | One figure for each systems project, from its RESULTS.md |
 | `Steps.astro` | "How it works": marks on a line, vertical on phones |
-| `AgentRun.astro` | An excerpt of a real Agent Labs run |
 | `ThemeToggle.astro` | The only script on the site. The system theme is used until it is pressed |
 
 ## Motion

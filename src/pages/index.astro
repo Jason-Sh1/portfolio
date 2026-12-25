@@ -155,7 +155,7 @@ const rest = projects.filter((p) => !shown.includes(p.id));
                 <a href={`/projects/${p.id}/`}>{p.data.title}</a>
               </h3>
               <p>{p.data.function}</p>
-              <p class="tag">{p.data.award ?? (p.data.status === 'Hackathon build' ? 'Built in 24 hours by a team of four' : 'Open source')}</p>
+              <p class="tag">{p.data.award ?? p.data.team}</p>
             </li>
           ))
         }
