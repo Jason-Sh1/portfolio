@@ -34,7 +34,7 @@
     --paper: #131130;
     color-scheme: dark;
   }
-  :root:not([data-theme='light']) :is(.gold) { --bg: #1f1b52; --fg: #ffcd4f; }
+  :root:not([data-theme='light']) :is(.gold) { --bg: #1f1b52; --fg: var(--ink); --mark: #ffcd4f; }
   :root:not([data-theme='light']) :is(.sky) { --bg: #0d2a49; --fg: #b4dbff; }
   :root:not([data-theme='light']) :is(.pink) { --bg: #431431; --fg: #ffc0d1; }
   :root:not([data-theme='light']) :is(.mint) { --bg: #0b3a2c; --fg: #97e8bd; }
@@ -45,7 +45,7 @@
   --paper: #131130;
   color-scheme: dark;
 }
-:root[data-theme='dark'] :is(.gold) { --bg: #1f1b52; --fg: #ffcd4f; }
+:root[data-theme='dark'] :is(.gold) { --bg: #1f1b52; --fg: var(--ink); --mark: #ffcd4f; }
 :root[data-theme='dark'] :is(.sky) { --bg: #0d2a49; --fg: #b4dbff; }
 :root[data-theme='dark'] :is(.pink) { --bg: #431431; --fg: #ffc0d1; }
 :root[data-theme='dark'] :is(.mint) { --bg: #0b3a2c; --fg: #97e8bd; }

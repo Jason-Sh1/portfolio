@@ -6,7 +6,6 @@ import Dots from '../components/Dots.astro';
 import VisitsChart from '../components/VisitsChart.astro';
 import SystemsFigure from '../components/SystemsFigure.astro';
 import { profile, tracker, experience, honors, about, otherWork } from '../data/profile';
-import { visitsPerDay, visitsPerDot, visitsTotal } from '../data/visits';
 import island from '../assets/shots/chest-route-island.webp';
 import mock from '../assets/shots/interview-prep-mock.webp';
 import story from '../assets/shots/throughline-story.webp';
@@ -29,10 +28,6 @@ const rest = projects.filter((p) => !shown.includes(p.id));
         <li><a href={profile.github} rel="me">GitHub</a></li>
         <li><a href={profile.linkedin} rel="me">LinkedIn</a></li>
       </ul>
-      <p class="key">
-        Each dot is {visitsPerDot} visits to Chest Route, a map tool I ran this fall:
-        about {(Math.round(visitsTotal / 1000) * 1000).toLocaleString('en-US')} in {visitsPerDay.length} days, by Cloudflare’s estimate.
-      </p>
     </div>
     <VisitsChart />
   </section>
@@ -225,12 +220,12 @@ const rest = projects.filter((p) => !shown.includes(p.id));
     display: flex;
     flex-direction: column;
     overflow: clip;
-    --low: 180px; /* height of the second-busiest day */
+    --low: 270px; /* the second-busiest day, plus the caption */
   }
 
   .hero-text {
     width: 100%;
-    padding-block: clamp(1.5rem, 4vw, 3.5rem) calc(var(--low) + 4.5rem);
+    padding-block: clamp(1.5rem, 4vw, 3.5rem) calc(var(--low) + 4rem);
   }
 
   .hero h1 {
@@ -260,11 +255,6 @@ const rest = projects.filter((p) => !shown.includes(p.id));
   .hero .lead {
     max-width: 33em;
     margin-top: 1.5rem;
-  }
-
-  .key {
-    max-width: 25em;
-    margin-top: 0.75rem;
   }
 
   section {
@@ -602,24 +592,20 @@ const rest = projects.filter((p) => !shown.includes(p.id));
     }
 
     .hero-text {
-      padding-right: calc(var(--gutter) + 0.75rem);
-    }
-
-    .key {
-      font-size: 1.0625rem;
+      padding-right: calc(var(--gutter) + 1.6rem);
     }
   }
 
   @media (min-width: 641px) {
     .hero {
-      --low: 204px;
+      --low: 170px;
       min-height: min(calc(100svh - 4.25rem), 60rem);
     }
   }
 
   @media (max-width: 640px) {
     .hero {
-      min-height: min(calc(100svh - 4.25rem), 50rem);
+      min-height: min(calc(100svh - 4.25rem), 52rem);
     }
   }
 

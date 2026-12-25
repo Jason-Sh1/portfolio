@@ -2,6 +2,7 @@
 // The hero: one column of dots per day. Each column wraps its dots to --c per row in CSS,
 // so the same markup fits a phone and a wide monitor without scaling the dots.
 import { visitsPerDay, visitsPerDot, visitsTotal } from '../data/visits';
+const total = (Math.round(visitsTotal / 1000) * 1000).toLocaleString('en-US');
 const dots = visitsPerDay.map((v) => Math.max(1, Math.round(v / visitsPerDot)));
 ---
 
@@ -14,9 +15,14 @@ const dots = visitsPerDay.map((v) => Math.max(1, Math.round(v / visitsPerDot)));
     {dots.map((n, i) => <span class="day" style={`--n:${n};--i:${i}`} />)}
   </div>
   <figcaption>
-    <span>7 Nov: 7 visits</span>
-    <span class="last">5 Dec: 6,057 visits</span>
+    <span class="first">7 Nov</span>
+    <span class="key">
+      Each dot is {visitsPerDot} visits to <a href="/projects/chest-route/">Chest Route</a>, a map tool I ran this fall:{' '}
+      {`about ${total} in ${visitsPerDay.length} days`}, by Cloudflare’s estimate.
+    </span>
+    <span class="last">5 Dec<span class="count">: 6,057 visits</span></span>
   </figcaption>
+  <p class="peak"><strong>6,057 visits</strong> on the last day of the token hunt</p>
 </figure>
 
 <style>
@@ -24,15 +30,15 @@ const dots = visitsPerDay.map((v) => Math.max(1, Math.round(v / visitsPerDot)));
     margin: 0;
     --edge: max(var(--gutter), (100% - var(--page)) / 2);
     --c: 4;
-    /* 29 days of 4 dots, with a little air, from the text margin to the right edge. */
-    --p: min(3px, (100vw - var(--gutter)) / 122);
+    /* 29 days of 4 dots, with a little air, from margin to margin. */
+    --p: min(3px, (100vw - 2 * var(--gutter)) / 122);
   }
 
   .days {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    padding-left: var(--edge);
+    padding-inline: var(--edge);
   }
 
   .day {
@@ -48,7 +54,7 @@ const dots = visitsPerDay.map((v) => Math.max(1, Math.round(v / visitsPerDot)));
     content: '';
     position: absolute;
     left: 0;
-    background: currentColor;
+    background: var(--mark, currentColor);
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='3.9'/%3E%3C/svg%3E") 0 100% / var(--p) var(--p);
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='3.9'/%3E%3C/svg%3E") 0 100% / var(--p) var(--p);
   }
@@ -64,37 +70,95 @@ const dots = visitsPerDay.map((v) => Math.max(1, Math.round(v / visitsPerDot)));
   }
 
   figcaption {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto auto;
     justify-content: space-between;
-    padding: 0.5rem var(--edge) 0.75rem;
+    gap: 0.5rem 2.5rem;
+    padding: 0.5rem var(--edge) 1.25rem;
     font-size: 1rem;
+  }
+
+  .first,
+  .last {
     font-weight: 500;
   }
 
+  .last {
+    justify-self: end;
+  }
+
+  /* On a phone the explanation takes its own line under the dates. */
+  .key {
+    grid-area: 2 / 1 / auto / -1;
+  }
+
+  .peak {
+    display: none;
+  }
+
   @media (min-width: 641px) {
+    .visits {
+      --c: 6;
+      --p: 3px;
+    }
+  }
+
+  @media (min-width: 768px) {
     .visits {
       --c: 5;
       --p: 4px;
     }
   }
 
+  /* Wide enough to name the last day beside its own column. */
   @media (min-width: 1024px) {
     .visits {
-      --c: 6;
+      --c: 7;
+      --p: 4px;
+    }
+
+    figcaption {
+      grid-template-columns: auto auto auto;
+    }
+
+    .key {
+      grid-area: auto;
+    }
+
+    .count {
+      display: none;
+    }
+
+    .peak {
+      display: block;
+      position: absolute;
+      right: calc(var(--edge) + var(--c) * var(--p) + 1.25rem);
+      /* Just above the second-busiest day, which has 237 dots. */
+      bottom: calc(237 / var(--c) * var(--p) + 5rem);
+      width: 13rem;
+      line-height: 1.3;
+      text-align: right;
+    }
+
+    .peak strong {
+      display: block;
+      font-size: 2.25rem;
+      font-weight: 560;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  @media (min-width: 1360px) {
+    .visits {
+      --c: 8;
       --p: 5px;
     }
   }
 
-  @media (min-width: 1400px) {
+  @media (min-width: 1400px) and (min-height: 800px) {
     .visits {
       --c: 7;
-      --p: 6px;
-    }
-  }
-
-  @media (min-width: 1880px) {
-    .visits {
-      --c: 8;
       --p: 6px;
     }
   }
