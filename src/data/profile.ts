@@ -77,7 +77,7 @@ export const honors = [
 
 export const about = [
   'I like problems that have to work end to end, from the database to the screen someone relies on every day. I also like measuring the parts underneath: a matching engine, a memory allocator, a job queue with failures injected on purpose.',
-  'Most of what I build now uses AI, and I treat it like any other dependency: it gets tests, access control and review before anyone depends on it. On Chest Route I directed AI coding agents under one rule: every substantial change goes to a fresh agent that sees only the brief and the code. The project log lists the exceptions.',
+  'Most of what I build now uses AI, and I treat it like any other dependency: it gets tests, access control and review before anyone depends on it. On Chest Route I directed AI coding agents under one rule: every substantial change goes to a fresh agent that sees only the brief and the code. A few releases went out before or without that review, and the project log says which.',
 ];
 
 /** Smaller builds, all in private repositories, so none of them link anywhere. */

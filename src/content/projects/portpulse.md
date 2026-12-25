@@ -28,8 +28,8 @@ pipeline:
   - { label: Dashboard, detail: "FastAPI, React, Plotly" }
 ---
 
-Shipping cost spikes follow port congestion, but the signal is buried in raw ship-position data that updates every few seconds. PortPulse was our 36-hour attempt at an early warning.
+Our bet was that port congestion shows up later in commodity prices, but the signal is buried in raw ship-position data that updates every few seconds. PortPulse was our 36-hour attempt at an early warning.
 
 ## What was live and what was synthetic
 
-The ship map runs on the live AIS stream, which reconnects when it drops and falls back to mock data without a key. There was no congestion history to train on, so the price and anomaly models learned from a synthetic one. They show the pipeline working, not a proven forecast.
+The ship map runs on the live AIS stream, which reconnects when it drops and falls back to mock data without a key. Three ports showed computed congestion; the other 15 on the globe showed placeholder numbers. There was no congestion history to train on, so the anomaly model learned from a synthetic one, and the price model paired it with two years of real prices. They show the pipeline working, not a proven forecast.

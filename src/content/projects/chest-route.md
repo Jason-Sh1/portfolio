@@ -42,7 +42,7 @@ C# tools read the installed game’s files for chest positions, water and the ma
 
 ## How it was built
 
-I owned the product and directed AI coding agents (Claude Code) to write it. The rule was that every substantial change goes to a fresh agent that reviews only the brief and the code before it ships, and that a release passes both type checks, the unit suite and the browser suite; the project log records the exceptions: three releases that shipped before or without a review, and four without one clean full browser run. Every public number is kept in a sourced fact sheet. The hunt ended on 5 December 2026. Its island has left the game, so the routes no longer match it, and the site says so.
+I owned the product and directed AI coding agents (Claude Code) to write it. The rule was that every substantial change goes to a fresh agent that reviews only the brief and the code before it ships, and that a release passes both type checks, the unit suite and the browser suite; the project log records the exceptions, among them three releases that shipped before or without a review. Every public number is kept in a sourced fact sheet. The hunt ended on 5 December 2026. Its island has left the game, so the routes no longer match it, and the site says so.
 
 Visits are browsing sessions that Cloudflare Web Analytics estimates from a sample, without cookies. They are not unique people and include my own visits.
 

@@ -16,7 +16,7 @@ features:
   - Story cards written by Claude Haiku through the Batch API with prompt caching; any sentence without a valid source citation is dropped
   - Rated U.S. outlets carry their AllSides media-bias rating, so each story’s coverage spread is visible
 specs:
-  - { label: Feeds, value: "281: 85 rated left, 34 center, 65 right, 97 unrated" }
+  - { label: Feeds, value: "281: 85 left or lean left, 34 center, 65 right or lean right, 97 unrated" }
   - { label: Embeddings, value: "all-MiniLM-L6-v2, 384-dim, local" }
   - { label: Vector index, value: "pgvector HNSW on Supabase Postgres" }
   - { label: Cluster threshold, value: "0.66 cosine, tuned by a 12-config sweep" }
@@ -35,7 +35,7 @@ A single news event shows up as dozens of near-identical articles from outlets a
 
 ## What’s built
 
-The pipeline has run end to end on live RSS feeds; the GDELT fetcher is built but not yet proven live. It has deduplication that tracks how many outlets republished a story; local embeddings stored in pgvector; clustering tuned against a live 72-hour window (threshold raised from 0.62 to 0.66 after a 12-configuration sweep); and LLM extraction and synthesis that turn each cluster into a story card. A citation filter drops any sentence without valid source IDs and strips invented ones, and an edition builder ranks the clusters into a finite daily edition. CI runs lint, tests, migrations, and row-level security tests on every push.
+The pipeline has run end to end on live RSS feeds; the GDELT fetcher is built but not yet proven live. It has deduplication that tracks how many outlets republished a story; local embeddings stored in pgvector; clustering tuned against a live 72-hour window (threshold raised from 0.62 to 0.66 after a 12-configuration sweep); and LLM extraction and synthesis that turn each cluster into a story card. A citation filter drops any sentence without valid source IDs and strips invented ones, and an edition builder ranks the clusters into a finite daily edition. CI runs lint, tests, migrations, and row-level security tests on every pull request.
 
 ## Checked, read, not yet launched
 

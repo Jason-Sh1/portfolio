@@ -35,7 +35,7 @@ const shots: Record<string, { wide: ImageMetadata; phone?: ImageMetadata; alt: s
   'interview-prep': {
     wide: mock,
     phone: mockPhone,
-    alt: 'A mock interview: the interviewer and candidate discuss the problem and the approach before coding.',
+    alt: 'A mock interview: the candidate explains a hash map approach, then the interviewer says the examples pass and asks about edge cases.',
     caption:
       'A mock interview running on my computer, in the offline mode with a scripted interviewer. With an API key, Claude asks the questions.',
   },
@@ -178,7 +178,7 @@ const sprint = team[project.id];
     <nav class={next.data.tone} aria-label="Next project">
       <div class="wrap next">
         <a class="h-l" href={`/projects/${next.id}/`}>{next.data.title}</a>
-        <p class="lead">{next.data.function}</p>
+        <p class="lead">Next project: {next.data.function}</p>
         <p><a href="/#work">Back to all work</a></p>
       </div>
     </nav>
