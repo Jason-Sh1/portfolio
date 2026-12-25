@@ -1,50 +1,45 @@
 ---
 import Base from '../layouts/Base.astro';
+import Dots from '../components/Dots.astro';
 ---
 
-<Base title="Page not found · Jason Shi" description="This page doesn't exist." part="404">
-  <section class="nf">
-    <h1>No such part.</h1>
-    <table class="dt">
-      <tbody>
-        <tr>
-          <th scope="row">Error</th>
-          <td>404, page not found</td>
-        </tr>
-        <tr>
-          <th scope="row">Likely cause</th>
-          <td>An old or mistyped link</td>
-        </tr>
-        <tr>
-          <th scope="row">Recovery</th>
-          <td><a href="/">Go to the front page</a> or <a href="/#work">browse projects</a></td>
-        </tr>
-      </tbody>
-    </table>
+<Base title="Page not found, Jason Shi" description="This page doesn't exist." tone="pink">
+  <section class="pink">
+    <div class="wrap">
+      <h1 class="h-xl">404 dots, and none of them is this page.</h1>
+      <p class="lead">
+        The link is old or mistyped. Go to the <a href="/">home page</a> or straight to <a href="/#work">the work</a>.
+      </p>
+      <div class="wide"><Dots n={404} cols={52} label="404 dots" /></div>
+      <div class="narrow"><Dots n={404} cols={24} label="404 dots" /></div>
+    </div>
   </section>
 </Base>
 
 <style>
-  .nf {
-    padding-block: clamp(3rem, 8vw, 6rem);
-    max-width: 40rem;
+  .wrap {
+    padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(4rem, 8vw, 7rem);
   }
 
   h1 {
-    font-size: clamp(2.75rem, 8vw, 5.25rem);
-    font-stretch: 125%;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    margin-bottom: 2rem;
+    max-width: 11em;
   }
 
-  th {
-    text-align: left;
-    width: 9rem;
+  .lead {
+    margin-block: 1.5rem clamp(2.5rem, 5vw, 4rem);
   }
 
-  tr:first-child th,
-  tr:first-child td {
-    border-top: 1px solid var(--rule);
+  .narrow {
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    .wide {
+      display: none;
+    }
+
+    .narrow {
+      display: block;
+    }
   }
 </style>

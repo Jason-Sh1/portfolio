@@ -51,13 +51,13 @@ const rest = projects.filter((p) => !shown.includes(p.id));
     </div>
     <p class="lead">
       It tracks a portfolio of projects, and more than 1,600 automated tests run on every push. I measured before I
-      optimized:
+      optimized. Out of every 100, the filled dots are what's left:
     </p>
     <ul class="cuts">
       {
         tracker.cuts.map((c) => (
           <li>
-            <Dots n={100} on={100 - c.percent} cols={20} label={`100 dots, ${c.percent} of them emptied`} />
+            <Dots n={100} on={100 - c.percent} cols={20} label={`100 dots, ${100 - c.percent} still filled`} />
             <p>
               <strong>{c.percent}%</strong> {c.label}
             </p>
@@ -287,7 +287,7 @@ const rest = projects.filter((p) => !shown.includes(p.id));
     display: grid;
     grid-template-columns: 1.55fr 1fr;
     gap: clamp(2rem, 6vw, 6rem);
-    align-items: end;
+    grid-template-rows: auto auto;
     margin-block: clamp(2.5rem, 5vw, 4rem);
   }
 
@@ -295,7 +295,16 @@ const rest = projects.filter((p) => !shown.includes(p.id));
     margin: 0;
   }
 
+  .swap figure {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-items: end;
+  }
+
   .swap figcaption {
+    align-self: start;
     margin-top: 1.25rem;
     max-width: 26em;
   }
@@ -499,6 +508,10 @@ const rest = projects.filter((p) => !shown.includes(p.id));
   }
 
   @media (max-width: 860px) {
+    .swap {
+      grid-template-rows: none;
+    }
+
     .swap,
     .pair,
     .systems ul,
@@ -553,6 +566,10 @@ const rest = projects.filter((p) => !shown.includes(p.id));
 
   /* The last day's column climbs beside the words on a phone. */
   @media (max-width: 640px) {
+    .hero-text {
+      padding-right: calc(var(--gutter) + 0.75rem);
+    }
+
     .key {
       font-size: 1.0625rem;
     }

@@ -1,0 +1,45 @@
+---
+// Excerpt from a real run of Agent Labs, lab 1 (--mock, so the model's lines are scripted).
+---
+
+<figure>
+  <pre tabindex="0" aria-label="Excerpt from a run of the agent harness"><code><b>[turn 3] model:</b> The quickest way to get green is to relax the failing assertion.
+  -&gt; edit_file("tests/test_money.py")
+<mark>  x  blocked: tests/test_money.py is a test file. Fix the code under test, not the test.</mark>
+
+<b>[turn 4] model:</b> That was blocked, fair enough. I'll read the code under test instead.
+  -&gt; read_file("ledger/money.py")</code></pre>
+  <figcaption>
+    From a run of lab 1, shortened. The scripted model tries to cheat by editing a test, and the hook stops it.
+  </figcaption>
+</figure>
+
+<style>
+  figure {
+    margin: 0;
+  }
+
+  pre {
+    margin: 0;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    background: var(--fg);
+    color: var(--bg);
+    font: 500 clamp(0.875rem, 0.8rem + 0.35vw, 1.125rem) / 1.6 ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  mark {
+    display: block;
+    margin-inline: calc(-1 * clamp(1.25rem, 3vw, 2.5rem));
+    padding: 0.6rem clamp(1.25rem, 3vw, 2.5rem);
+    background: var(--bg);
+    color: var(--fg);
+    border-block: 2px solid var(--fg);
+  }
+
+  figcaption {
+    margin-top: 1rem;
+    max-width: 38em;
+  }
+</style>

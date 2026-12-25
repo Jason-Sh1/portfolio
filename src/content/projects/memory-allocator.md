@@ -1,6 +1,6 @@
 ---
 title: Memory Allocator
-tone: mint
+tone: pink
 date: 2026-10-31
 order: 6
 function: malloc, free, realloc and calloc from scratch in C, measured against glibc

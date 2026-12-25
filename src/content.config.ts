@@ -6,8 +6,8 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
-    /** Paper colour of the project's page and panel. */
-    tone: z.enum(['gold', 'sky', 'pink', 'mint', 'blue']),
+    /** Paper colour of the project's page and panel. Gold is the footer's, so it can't be used here. */
+    tone: z.enum(['sky', 'pink', 'mint', 'blue']),
     date: z.coerce.date(),
     /** Shown instead of the month when the work spans several, e.g. "November to December 2026". */
     period: z.string().optional(),

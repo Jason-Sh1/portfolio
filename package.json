@@ -13,8 +13,6 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
-    "@fontsource-variable/familjen-grotesk": "^5.3.1",
-    "@fontsource-variable/gabarito": "^5.3.1",
     "@fontsource-variable/jost": "^5.3.1",
     "astro": "^7.0.6"
   }

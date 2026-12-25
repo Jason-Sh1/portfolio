@@ -1,6 +1,6 @@
 ---
 title: Clarity Cash
-tone: mint
+tone: sky
 date: 2025-11-15
 order: 10
 function: Budgeting on real bank data that separates fixed from flexible spending

@@ -9,6 +9,8 @@ interface Props {
 }
 const { n, cols, on = n, shape = 'dot', label } = Astro.props;
 const rows = Math.ceil(n / cols);
+// Trim the empty sides of the first and last mark, so the figure lines up with the text.
+const inset = shape === 'person' ? 0.16 : shape === 'cell' ? 0.1 : 0.14;
 const h = shape === 'person' ? 2 : 1;
 const marks = Array.from({ length: n }, (_, i) => ({ x: i % cols, y: Math.floor(i / cols) * h, solid: i < on }));
 const draw = (x: number, y: number, solid: boolean) => {
@@ -21,7 +23,7 @@ const draw = (x: number, y: number, solid: boolean) => {
 const path = (solid: boolean) => marks.filter((m) => m.solid === solid).map((m) => draw(m.x, m.y, solid)).join('');
 ---
 
-<svg class="dots" viewBox={`0 0 ${cols} ${rows * h}`} role="img" aria-label={label}>
+<svg class="dots" viewBox={`${inset} 0 ${cols - 2 * inset} ${rows * h}`} role="img" aria-label={label}>
   <path d={path(true)} fill="currentColor"></path>
   {on < n && <path d={path(false)} fill="none" stroke="currentColor" stroke-width=".09" />}
 </svg>

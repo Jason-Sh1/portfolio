@@ -1,6 +1,6 @@
 ---
 title: Job Queue
-tone: sky
+tone: mint
 date: 2026-10-31
 order: 5
 function: PostgreSQL-backed job queue in Go, tested under injected failures

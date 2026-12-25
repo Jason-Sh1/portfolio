@@ -14,7 +14,7 @@ const dots = visitsPerDay.map((v) => Math.max(1, Math.round(v / visitsPerDot)));
     {dots.map((n, i) => <span class="day" style={`--n:${n};--i:${i}`} />)}
   </div>
   <figcaption>
-    <span>7 Nov</span>
+    <span>7 Nov: 7 visits</span>
     <span class="last">5 Dec: 6,057 visits</span>
   </figcaption>
 </figure>
@@ -23,13 +23,15 @@ const dots = visitsPerDay.map((v) => Math.max(1, Math.round(v / visitsPerDot)));
   .visits {
     margin: 0;
     --c: 4;
-    --p: 3px;
+    /* 29 days of 4 dots, with a little air, from the text margin to the right edge. */
+    --p: min(3px, (100vw - var(--gutter)) / 122);
   }
 
   .days {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
+    padding-left: var(--gutter);
   }
 
   .day {

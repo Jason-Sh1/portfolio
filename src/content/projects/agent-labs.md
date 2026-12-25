@@ -1,6 +1,6 @@
 ---
 title: Agent Labs
-tone: gold
+tone: mint
 date: 2026-10-11
 order: 8
 function: Five runnable labs on how AI agent harnesses and orchestrators work

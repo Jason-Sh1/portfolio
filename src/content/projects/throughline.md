@@ -2,6 +2,7 @@
 title: Throughline
 tone: pink
 date: 2026-10-25
+period: Since October 2026
 order: 3
 function: Clusters news coverage across outlets into source-cited daily editions
 summary: An AI news-understanding app. Throughline groups coverage of each news event across more than 100 outlets, writes each story a short briefing in which every sentence must cite its sources, and assembles them into finite daily editions. The pipeline, the fact check and the reader are built; it is not deployed yet.
