@@ -3,14 +3,14 @@ title: Clarity Cash
 tone: sky
 date: 2025-11-15
 order: 10
-function: Budgeting on real bank data that separates fixed from flexible spending
-summary: A financial-literacy web app that connects to real bank accounts through Plaid and separates the spending you can control from the spending you can't. Built by a team of four in 24 hours at Technica 2025.
+function: Budgeting on bank data that separates fixed from flexible spending
+summary: A financial-literacy web app that connects to bank accounts through Plaid and separates the spending you can control from the spending you can’t. Built by a team of four in 24 hours at Technica 2025.
 status: Hackathon build
 team: Team of 4
 tags: [React, TypeScript, FastAPI, Plaid API, Gemini API, Firebase]
 github: https://github.com/aforti1/clarity-cash
 features:
-  - Connects to bank accounts through the Plaid API and ingests real transaction history, no manual entry
+  - Connects to bank accounts through the Plaid API and pulls in transactions, no manual entry
   - Maps every transaction to structural spending (rent, utilities, minimum payments) or flexible spending
   - Flags harmful patterns such as recurring fees and cash advances
   - Computes a single clarity score for any period, served by FastAPI to a React frontend

@@ -14,7 +14,7 @@ features:
   - Order-stream generator and CSV replay tool, plus per-operation latency measured with rdtsc
 specs:
   - { label: Throughput, value: "55–56 M mixed ops/s, about 18 ns per op" }
-  - { label: Versus std::map book, value: "2.6–2.7× faster on the same stream" }
+  - { label: Versus std::map book, value: "2.6–2.7× on the mixed stream, 2.1× on a market-heavy one" }
   - { label: Latency, value: "p50 24–25 ns, p99 about 100–120 ns" }
   - { label: Tests, value: "92, passing in Release and under ASan/UBSan" }
   - { label: Conditions, value: "Intel Core Ultra 9 288V laptop, WSL2, g++ -O3" }

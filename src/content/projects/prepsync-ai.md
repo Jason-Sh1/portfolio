@@ -11,8 +11,8 @@ tags: [Amazon Bedrock, PartyRock, Prompt chaining]
 features:
   - Scores a résumé against a job description and names the gaps
   - Recommends one gap-closing project, then rewrites the résumé and builds a prep schedule
-  - A two-mode interview coach that checks in on the student's anxiety, then asks progressively harder questions about what they built
-  - Scoped with Amazon's Working Backwards PR/FAQ before building started
+  - A two-mode interview coach that checks in on the student’s anxiety, then asks progressively harder questions about what they built
+  - Scoped with Amazon’s Working Backwards PR/FAQ before building started
 specs:
   - { label: Platform, value: "Amazon Bedrock (PartyRock)" }
   - { label: Workflow, value: "Multi-stage, chained" }
@@ -29,8 +29,8 @@ Students get told to "close the gap" between their résumé and a job, with no h
 
 ## Working backwards
 
-The press release and FAQ came first, following Amazon's Working Backwards method, and every feature that didn't serve the student in that document was cut. What survived was a single chain: diagnose, prescribe one project, rewrite, schedule, rehearse.
+The press release and FAQ came first, following Amazon’s Working Backwards method. They set the scope, a single chain: diagnose, prescribe one project, rewrite, schedule, rehearse.
 
 ## The coach
 
-The interview coach runs in two modes. It starts by checking in on how the student feels about the interview, then moves to questions about what they actually built, getting harder as the answers get stronger.
+The interview coach runs in two modes. It starts by checking in on how the student feels about the interview, then moves to questions about what they actually built, and the questions get progressively harder.

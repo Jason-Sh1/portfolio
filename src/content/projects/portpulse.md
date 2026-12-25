@@ -4,7 +4,7 @@ tone: sky
 date: 2026-04-12
 order: 7
 function: Supply-chain risk dashboard on live ship-traffic data
-summary: A full-stack supply-chain early-warning dashboard that streams live ship-position data, scores port congestion, forecasts shipping prices, and turns anomalies into plain-English alerts. Built by a team of four in 36 hours at Bitcamp 2026; I led the backend.
+summary: A full-stack supply-chain early-warning dashboard that streams live ship-position data, scores port congestion, forecasts commodity prices, and turns anomalies into plain-English alerts. Built by a team of four in 36 hours at Bitcamp 2026; I led the backend.
 status: Hackathon build
 award: 4th Place, Bitcamp (Advanced Data Science track)
 team: Team of 4, backend lead
@@ -28,8 +28,8 @@ pipeline:
   - { label: Dashboard, detail: "FastAPI, React, Plotly" }
 ---
 
-Shipping cost spikes follow port congestion, but the signal is buried in raw ship-position data that updates every few seconds. PortPulse turns that stream into an early warning.
+Shipping cost spikes follow port congestion, but the signal is buried in raw ship-position data that updates every few seconds. PortPulse was our 36-hour attempt at an early warning.
 
-## Making live data trustworthy on a deadline
+## What was live and what was synthetic
 
-The AIS stream drops out, ships report bad coordinates, and a model trained on clean history meets messy reality fast. Most of the pipeline code exists to handle exactly that.
+The ship map runs on the live AIS stream, which reconnects when it drops and falls back to mock data without a key. There was no congestion history to train on, so the price and anomaly models learned from a synthetic one. They show the pipeline working, not a proven forecast.

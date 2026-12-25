@@ -33,7 +33,7 @@ Most interview prep is a fixed list of problems. This is a plan that changes eve
 
 ## How the plan adapts
 
-Onboarding asks for target companies, interview date, level, language, and hours per week, then runs a short diagnostic (three problems and a 15-minute mock) so the plan starts at your real level instead of a guess. From there, the daily plan mixes new problems, FSRS reviews that are due, and drills pulled from past feedback. It re-plans after every attempt, so a missed day costs nothing.
+Onboarding asks for target companies, interview date, level, language, and hours per week, then runs a short diagnostic (three problems and a 15-minute mock) so the plan starts at your real level instead of a guess. From there, the daily plan mixes new problems, FSRS reviews that are due, and drills pulled from past feedback. It re-plans after every attempt.
 
 ## Mock interviews that see your code
 

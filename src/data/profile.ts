@@ -6,7 +6,7 @@ export const profile = {
   name: 'Jason Shi',
   headline: 'builds software, then counts what happens.',
   intro:
-    'I study computer science at the University of Maryland and work as a software engineer intern at Leidos, where more than 30 people use the tracker I built.',
+    'I study computer science at the University of Maryland and work as a software engineer intern at Leidos, where 30+ people use the tracker I built.',
   email: 'jshi1213@umd.edu',
   github: 'https://github.com/Jason-Sh1',
   linkedin: 'https://linkedin.com/in/shi-j',
@@ -21,7 +21,7 @@ export const tracker = {
   people: 30,
   cuts: [
     { percent: 67, label: 'fewer database queries per request' },
-    { percent: 80, label: 'less time to start the desktop app' },
+    { percent: 80, label: 'less desktop startup time' },
     { percent: 51, label: 'fewer reminder emails' },
   ],
 };
@@ -54,7 +54,7 @@ export const experience = [
     org: 'Campus Coders Crew',
     place: 'College Park, MD',
     notes: [
-      "Led 6 developers through a two-semester build of the Thai Student Association's website for its 700+ members, and launched it on time.",
+      "Led 6 developers through a two-semester build of the Thai Student Association’s website for its 700+ members, and launched it on time.",
     ],
   },
   {
@@ -77,13 +77,13 @@ export const honors = [
 
 export const about = [
   'I like problems that have to work end to end, from the database to the screen someone relies on every day. I also like measuring the parts underneath: a matching engine, a memory allocator, a job queue with failures injected on purpose.',
-  'Most of what I build now uses AI, and I treat it like any other dependency: it gets tests, access control and review before anyone depends on it. On Chest Route I directed AI coding agents under one rule: every substantial change goes to a fresh agent that sees only the brief and the code.',
+  'Most of what I build now uses AI, and I treat it like any other dependency: it gets tests, access control and review before anyone depends on it. On Chest Route I directed AI coding agents under one rule: every substantial change goes to a fresh agent that sees only the brief and the code. The project log lists the exceptions.',
 ];
 
 /** Smaller builds, all in private repositories, so none of them link anywhere. */
 export const otherWork = [
   { name: 'evalkit', what: 'Regression tests for LLM behavior that can block a release in CI' },
   { name: 'UMD course data MCP server', what: 'Lets Claude answer course, section, professor and grade questions from live public data' },
-  { name: 'Hackathon judging platform', what: 'Weighted rubrics, conflict-free judge assignment and judge-bias correction' },
+  { name: 'Hackathon judging platform', what: 'Weighted rubrics, conflict-free judge assignment and judge-bias correction; not used at an event yet' },
   { name: 'Sourced', what: 'A news-summary prototype where every claim must quote the sentence it came from' },
 ];

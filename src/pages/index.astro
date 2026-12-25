@@ -30,8 +30,8 @@ const rest = projects.filter((p) => !shown.includes(p.id));
         <li><a href={profile.linkedin} rel="me">LinkedIn</a></li>
       </ul>
       <p class="key">
-        Each dot is {visitsPerDot} visits to Chest Route, a map tool I ran this fall.
-        It drew {visitsTotal.toLocaleString('en-US')} in {visitsPerDay.length} days.
+        Each dot is {visitsPerDot} visits to Chest Route, a map tool I ran this fall:
+        about {(Math.round(visitsTotal / 1000) * 1000).toLocaleString('en-US')} in {visitsPerDay.length} days, by Cloudflare’s estimate.
       </p>
     </div>
     <VisitsChart />
@@ -50,8 +50,8 @@ const rest = projects.filter((p) => !shown.includes(p.id));
       </figure>
     </div>
     <p class="lead">
-      It tracks a portfolio of projects, and more than 1,600 automated tests run on every push. I measured before I
-      optimized. Out of every 100, the filled dots are what's left:
+      It tracks a portfolio of projects, and 1,600+ automated tests run on every push. I measured before I
+      optimized. Out of every 100, the filled dots are what’s left:
     </p>
     <ul class="cuts">
       {
@@ -74,7 +74,7 @@ const rest = projects.filter((p) => !shown.includes(p.id));
           <h2 class="h-l" id="cr-h"><a href="/projects/chest-route/">Chest Route</a></h2>
           <p class="lead">
             A Fortnite map tool that splits a party of four across the island so nobody opens the same chest twice. It drew
-            visits from more than 140 countries during this fall's token hunt.
+            visits from more than 140 countries during this fall’s token hunt.
           </p>
           <p class="go">
             <a href="/projects/chest-route/">How it works</a>
@@ -83,7 +83,7 @@ const rest = projects.filter((p) => !shown.includes(p.id));
         </div>
         <Image
           src={island}
-          alt="The Chest Route map: an island with four numbered-off routes, one for each player, starting in different places."
+          alt="The Chest Route map: an island with four routes in four colors, one for each player, starting in different places."
           widths={[480, 800, 1200, 1900]}
           sizes="(max-width: 860px) 100vw, 62vw"
           quality={80}
@@ -96,21 +96,21 @@ const rest = projects.filter((p) => !shown.includes(p.id));
         <h2 class="h-l" id="ip-h"><a href="/projects/interview-prep/">Interview Prep</a></h2>
         <p class="lead">
           Mock coding interviews with an AI interviewer that talks and watches your code, then a daily plan built from what
-          you got wrong. In progress; it runs locally.
+          you got wrong. In progress; it runs locally, here with a scripted interviewer.
         </p>
         <Image
           class="shot"
           src={mock}
           alt="A mock interview in progress: the interviewer asks about edge cases beside a Python solution that passes its two example tests."
           widths={[600, 1000, 1600, 2240]}
-          sizes="(max-width: 860px) 150vw, 70vw"
+          sizes="(max-width: 640px) 230vw, (max-width: 860px) 52rem, 62rem"
           quality={82}
         />
       </section>
       <section class="panel pink" aria-labelledby="tl-h">
         <h2 class="h-l" id="tl-h"><a href="/projects/throughline/">Throughline</a></h2>
         <p class="lead">
-          News briefings written by AI from 281 feeds. A sentence that can't cite its sources gets cut. In progress; not
+          News briefings written by AI from 281 feeds. A sentence that can’t cite its sources gets cut. In progress; not
           launched yet.
         </p>
         <Image
@@ -140,7 +140,7 @@ const rest = projects.filter((p) => !shown.includes(p.id));
         <li>
           <SystemsFigure id="memory-allocator" />
           <h3 class="h-m"><a href="/projects/memory-allocator/">Memory Allocator</a></h3>
-          <p>malloc from scratch in C. Against glibc it is faster on 6 of 10 recorded and synthetic traces, and slower on 4.</p>
+          <p>malloc from scratch in C. Against glibc it is faster on 6 of 10 traces and slower on 4. The two biggest wins come mostly from how glibc trims its heap.</p>
         </li>
       </ul>
     </section>
@@ -161,7 +161,7 @@ const rest = projects.filter((p) => !shown.includes(p.id));
         }
       </ul>
       <details>
-        <summary>Four more, in private repositories</summary>
+        <summary><span>Four more, in private repositories</span></summary>
         <dl>
           {otherWork.map((w) => (
             <div>
@@ -375,16 +375,24 @@ const rest = projects.filter((p) => !shown.includes(p.id));
     overflow: hidden;
   }
 
+  /* The screen is white, so it has to end inside the colour. */
+  .panel.mint {
+    padding-bottom: clamp(2.5rem, 4.5vw, 4.5rem);
+  }
+
   .panel .lead {
     max-width: 27em;
     margin-block: 1.25rem 2.5rem;
   }
 
   .shot {
-    flex: none;
+    flex: 0 1 auto;
+    min-height: 0;
     width: 62rem;
     max-width: none;
-    border-radius: 0.6rem 0 0 0;
+    object-fit: cover;
+    object-position: left top;
+    border-radius: 0.6rem 0 0 0.6rem;
   }
 
   .phone {
@@ -437,9 +445,36 @@ const rest = projects.filter((p) => !shown.includes(p.id));
   }
 
   summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     padding-block: 1.25rem;
     font-weight: 500;
     cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary span {
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+
+  /* Hollow while closed, solid once open. */
+  summary::before {
+    content: '';
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 2px solid;
+    border-radius: 50%;
+  }
+
+  [open] summary::before {
+    background: currentColor;
   }
 
   dl {
@@ -545,7 +580,7 @@ const rest = projects.filter((p) => !shown.includes(p.id));
     }
 
     .panel .shot {
-      width: 40rem;
+      width: 52rem;
     }
 
     .panel .phone {
@@ -559,8 +594,13 @@ const rest = projects.filter((p) => !shown.includes(p.id));
     }
   }
 
-  /* The last day's column climbs beside the words on a phone. */
+  /* The last day’s column climbs beside the words on a phone. */
   @media (max-width: 640px) {
+    /* Wide enough that the conversation, 42% of the screen, fills the phone. */
+    .panel .shot {
+      width: calc((100vw - var(--gutter)) * 2.4);
+    }
+
     .hero-text {
       padding-right: calc(var(--gutter) + 0.75rem);
     }

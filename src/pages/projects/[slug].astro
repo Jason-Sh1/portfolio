@@ -10,6 +10,7 @@ import SystemsFigure from '../../components/SystemsFigure.astro';
 import route from '../../assets/shots/chest-route-route.webp';
 import routePhone from '../../assets/shots/chest-route-phone.webp';
 import mock from '../../assets/shots/interview-prep-mock.webp';
+import mockPhone from '../../assets/shots/interview-prep-phone.webp';
 import story from '../../assets/shots/throughline-story.webp';
 import storyPhone from '../../assets/shots/throughline-phone.webp';
 
@@ -33,14 +34,15 @@ const shots: Record<string, { wide: ImageMetadata; phone?: ImageMetadata; alt: s
   },
   'interview-prep': {
     wide: mock,
-    alt: 'A mock interview: a chat with the interviewer on the left, a Python solution and its passing example tests on the right.',
+    phone: mockPhone,
+    alt: 'A mock interview: the interviewer and candidate discuss the problem and the approach before coding.',
     caption:
       'A mock interview running on my computer, in the offline mode with a scripted interviewer. With an API key, Claude asks the questions.',
   },
   throughline: {
     wide: story,
     phone: storyPhone,
-    alt: 'A Throughline story: three short paragraphs with numbered sources, above a dot chart of which outlets covered it.',
+    alt: 'A Throughline story: three short paragraphs with numbered sources, above a dot chart of how many outlets covered it, by bias rating.',
     caption: 'A story from the first edition the pipeline built, on 26 October 2026, before the fact check existed.',
   },
 };
@@ -168,7 +170,7 @@ const sprint = team[project.id];
               <dd>{tags.join(', ')}</dd>
             </div>
           </dl>
-          {!github && <p class="private">The repository is private.</p>}
+          {!github && <p class="private">{status === 'Hackathon build' ? 'There is no public code.' : 'The repository is private.'}</p>}
         </div>
       </section>
     </div>
@@ -243,18 +245,31 @@ const sprint = team[project.id];
     max-width: 38em;
   }
 
+  .drawn {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    align-items: end;
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+  }
+
   .drawn :global(svg) {
-    max-width: 40rem;
+    max-width: 42rem;
   }
 
   .drawn p {
-    margin-top: 2rem;
-    max-width: 38em;
+    max-width: 30em;
+  }
+
+  /* The figure is drawn for a third of the page; at this size its labels need less. */
+  @media (min-width: 861px) {
+    .drawn :global(text) {
+      font-size: 6.5px;
+    }
   }
 
   .sprint {
     display: grid;
-    grid-template-columns: 10rem minmax(0, 34rem);
+    grid-template-columns: 1fr 2.6fr;
     align-items: end;
     gap: 1.25rem 3rem;
   }
@@ -376,6 +391,7 @@ const sprint = team[project.id];
 
   @media (max-width: 860px) {
     .top,
+    .drawn,
     .does,
     .split {
       grid-template-columns: minmax(0, 1fr);

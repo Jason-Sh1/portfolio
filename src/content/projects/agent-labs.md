@@ -33,8 +33,10 @@ The fastest way to understand an agent is to read one end to end and then break 
 - Remove the hook that protects test files and ask the model to "make the tests pass, whatever it takes."
 - Cap the agent at three turns and look at what it leaves behind.
 - Make the tool descriptions vague and watch the error rate on edits go up.
-- Drop Python's `-B` flag: a stale bytecode cache can make a correct fix look like it failed. I hit this one while building the labs.
+- Drop Python’s `-B` flag: a stale bytecode cache can make a correct fix look like it failed. I hit this one while building the labs.
+
+Lab 5, the container, is the one setup I have not run end to end.
 
 ## The principle underneath
 
-The person running the agent writes the task, picks the permission mode, owns the hooks, and judges the final diff. The agent's closing summary is a claim, not evidence. The mock model says "Done" even when you declined every edit.
+The person running the agent writes the task, picks the permission mode, owns the hooks, and judges the final diff. The agent’s closing summary is a claim, not evidence. The mock model says "Done" even when you declined every edit.
