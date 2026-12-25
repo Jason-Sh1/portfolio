@@ -1,6 +1,6 @@
 ---
 title: Interview Prep
-code: IP-1
+tone: mint
 date: 2026-10-04
 order: 2
 function: Adaptive LeetCode plan, live voice mock interviews, feedback reports

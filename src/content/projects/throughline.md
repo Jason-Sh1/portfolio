@@ -1,10 +1,10 @@
 ---
 title: Throughline
-code: TL-1
+tone: pink
 date: 2026-10-25
 order: 3
 function: Clusters news coverage across outlets into source-cited daily editions
-summary: An AI news-understanding app. Throughline groups coverage of each news event across more than 100 outlets, writes each story a short briefing in which every sentence must cite its sources, and assembles them into finite daily editions. Verification and the reader interface are in review.
+summary: An AI news-understanding app. Throughline groups coverage of each news event across more than 100 outlets, writes each story a short briefing in which every sentence must cite its sources, and assembles them into finite daily editions. The pipeline, the fact check and the reader are built; it is not deployed yet.
 status: In progress
 tags: [Python, Claude API, Next.js, TypeScript, Supabase, pgvector, HDBSCAN]
 github: https://github.com/Jason-Sh1/Throughline
@@ -36,6 +36,6 @@ A single news event shows up as dozens of near-identical articles from outlets a
 
 The pipeline runs end to end on the main branch: fetchers for RSS, GDELT, and the Guardian; deduplication that tracks how many outlets republished a story; local embeddings stored in pgvector; clustering tuned against a live 72-hour window (threshold raised from 0.62 to 0.66 after a 12-configuration sweep); and LLM extraction and synthesis that turn each cluster into a story card. A citation filter drops any sentence without valid source IDs and strips invented ones, and an edition builder ranks the clusters into a finite daily edition. CI runs lint, tests, migrations, and row-level security tests on every push.
 
-## What's next
+## Checked, read, not yet launched
 
-A verification pass, an evaluation suite that gates CI (faithfulness, citation precision and recall, clustering F1), the reader interface, and offline reading are built on branches in review. After those: accounts and personalization, a hand-labeled gold set for the evals, and a public launch.
+A verification pass checks each sentence against the articles it cites and drops the ones they don't support, an evaluation suite gates CI, and the reader shows the sources behind any sentence you tap and works offline. Still to do: a hand-labeled gold set for the evals, accounts and personalization, and a public launch.

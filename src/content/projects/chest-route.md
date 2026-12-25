@@ -1,10 +1,11 @@
 ---
 title: Chest Route
-code: CR-1
-date: 2026-11-05
+tone: blue
+date: 2026-12-05
+period: November to December 2026
 order: 1
-function: Live route planner for a Fortnite token hunt, with non-overlapping squad routes
-summary: A free, unofficial web tool that plans Fortnite chest routes for the Treasure Hunters token hunt. Pick a party of one to four and it draws that many routes that share no chests, ranked by expected chests per hour. Built in a month as the sole owner, by directing AI coding agents.
+function: Plans Fortnite chest routes for a party of four that never share a chest
+summary: A free, unofficial web tool that planned Fortnite chest routes for this fall's token hunt. Pick a party of one to four and it draws that many routes that share no chests. I built it in a month as the sole owner, by directing AI coding agents. The hunt is over, and the site stays up as an archive.
 status: Shipped
 tags: [TypeScript, React, Leaflet, three.js, C#, Playwright, Cloudflare Pages]
 demo: https://chestroute.com
@@ -15,9 +16,9 @@ features:
   - Travel time that counts swim-deep water at the game's swim speed and adds an estimated cost for each metre of height
   - A daily GitHub Action that archives the site's visit figures, so every traffic number has a record behind it
 specs:
-  - { label: Visits, value: "23,653 from 136 countries (7 Nov to 3 Dec 2026)" }
-  - { label: Busiest day, value: "2,373 visits (15 Nov 2026)" }
-  - { label: Tests, value: "1,368 unit tests, 55 browser tests in 4 profiles (v4.27)" }
+  - { label: Visits, value: "32,076 from more than 140 countries (7 Nov to 5 Dec 2026)" }
+  - { label: Busiest day, value: "6,057 visits (5 Dec 2026, the last day of the hunt)" }
+  - { label: Tests, value: "1,381 unit tests, 56 browser tests in 4 profiles (v4.28)" }
   - { label: Routable chests, value: "931 (patch 43.10)" }
   - { label: Patch 43.10 rebuild, value: "Live 4.5 hours after the game update" }
   - { label: Hosting, value: "Static site on Cloudflare Pages, no accounts, no cookies" }
@@ -29,7 +30,7 @@ pipeline:
   - { label: Map, detail: "React, Leaflet" }
 ---
 
-The token hunt rewarded opening as many chests as possible in a match. Chest Route turns that into a routing problem: given every chest on the island and the time a party has before the storm closes in, which routes open the most chests, and how do four friends split the map so nobody opens the same chest twice?
+The token hunt rewarded opening as many chests as possible in a match. Chest Route turned that into a routing problem: given every chest on the island and the time a party has before the storm closes in, which routes open the most chests, and how do four friends split the map so nobody opens the same chest twice?
 
 ## How the routes are found
 
@@ -41,6 +42,8 @@ C# tools read the installed game's files for chest positions, water and the map'
 
 ## How it was built
 
-I owned the product and directed AI coding agents (Claude Code) to write it. The rule was that every substantial change goes to a fresh agent that reviews only the brief and the code before it ships, and that a release passes both type checks, the unit suite and the browser suite; the project log records the few releases that went out without one. Every public number is kept in a sourced fact sheet. The hunt runs to 5 December 2026.
+I owned the product and directed AI coding agents (Claude Code) to write it. The rule was that every substantial change goes to a fresh agent that reviews only the brief and the code before it ships, and that a release passes both type checks, the unit suite and the browser suite; the project log records the few releases that went out without one. Every public number is kept in a sourced fact sheet. The hunt ended on 5 December 2026. Its island has left the game, so the routes no longer match it, and the site says so.
 
 Visits are browsing sessions that Cloudflare Web Analytics estimates from a sample, without cookies. They are not unique people and include my own visits.
+
+Portions of the map are trademarks or copyrighted works of Epic Games, Inc. Chest Route is not official and is not endorsed by Epic.

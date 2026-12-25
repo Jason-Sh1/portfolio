@@ -1,6 +1,6 @@
 ---
 title: PrepSync AI
-code: PS-1
+tone: pink
 date: 2026-04-05
 order: 9
 function: Chained LLM workflow from résumé gap analysis to interview coaching

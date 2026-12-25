@@ -1,6 +1,6 @@
 ---
 title: Agent Labs
-code: AL-1
+tone: gold
 date: 2026-10-11
 order: 8
 function: Five runnable labs on how AI agent harnesses and orchestrators work

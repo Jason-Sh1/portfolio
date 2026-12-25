@@ -1,630 +1,573 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import PinOut from '../components/PinOut.astro';
-import {
-  profile,
-  features,
-  applications,
-  characteristics,
-  experience,
-  qualifications,
-  about,
-  otherWork,
-} from '../data/profile';
+import Dots from '../components/Dots.astro';
+import VisitsChart from '../components/VisitsChart.astro';
+import SystemsFigure from '../components/SystemsFigure.astro';
+import { profile, tracker, experience, honors, about, otherWork } from '../data/profile';
+import { visitsPerDay, visitsPerDot, visitsTotal } from '../data/visits';
+import island from '../assets/shots/chest-route-island.webp';
+import mock from '../assets/shots/interview-prep-mock.webp';
+import story from '../assets/shots/throughline-story.webp';
+import storyPhone from '../assets/shots/throughline-phone.webp';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order
 );
-
-const month = (d: Date) =>
-  d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const shown = ['chest-route', 'interview-prep', 'throughline', 'order-book', 'job-queue', 'memory-allocator'];
+const rest = projects.filter((p) => !shown.includes(p.id));
 ---
 
-<Base title={`${profile.name} · ${profile.descriptor}`}>
-  <section class="front" aria-labelledby="name">
-    <div class="title-block">
-      <h1 id="name">{profile.name}</h1>
-      <p class="descriptor">{profile.descriptor}</p>
-      <p class="school">{profile.school}</p>
+<Base title={`${profile.name}, software engineer`}>
+  <section class="hero gold">
+    <div class="wrap hero-text">
+      <h1 class="h-xl">{profile.name} {profile.headline}</h1>
+      <p class="lead">{profile.intro}</p>
+      <ul class="reach">
+        <li><a href={`mailto:${profile.email}`}>Email me</a></li>
+        <li><a href={profile.github} rel="me">GitHub</a></li>
+        <li><a href={profile.linkedin} rel="me">LinkedIn</a></li>
+      </ul>
+      <p class="key">
+        Each dot is {visitsPerDot} visits to Chest Route, a map tool I ran this fall.
+        It drew {visitsTotal.toLocaleString('en-US')} in {visitsPerDay.length} days.
+      </p>
     </div>
-
-    <div class="fa">
-      <div>
-        <h2 class="sec">Features</h2>
-        <ul class="ticks">{features.map((f) => <li>{f}</li>)}</ul>
-      </div>
-      <div>
-        <h2 class="sec">Applications</h2>
-        <ul class="ticks">{applications.map((a) => <li>{a}</li>)}</ul>
-      </div>
-    </div>
-
-    <div class="pins-col">
-      <h2 class="sec">Pin configuration</h2>
-      <PinOut />
-    </div>
+    <VisitsChart />
   </section>
 
-  <section id="work" class="block" aria-labelledby="work-h">
-    <h2 class="sec" id="work-h">Selected work</h2>
-    <table class="dt selection">
-      <thead>
-        <tr>
-          <th scope="col">Part</th>
-          <th scope="col">Project</th>
-          <th scope="col">Function</th>
-          <th scope="col">Status</th>
-          <th scope="col">Stack</th>
-          <th scope="col" class="r">Date</th>
-        </tr>
-      </thead>
-      <tbody>
-        {
-          projects.map((p, i) => (
-            <tr class:list={{ lead: i === 0 }}>
-              <td class="part-cell">
-                <span class="part">{p.data.code}</span>
-              </td>
-              <th scope="row" class="name-cell">
-                <a href={`/projects/${p.id}/`}>{p.data.title}</a>
-              </th>
-              <td class="fn-cell">{p.data.function}</td>
-              <td class="status-cell">
-                {p.data.award ? (
-                  <span class="award">{p.data.award.split(',')[0]}</span>
-                ) : (
-                  <span class:list={['status', { live: p.data.status === 'In progress' }]}>
-                    {p.data.status}
-                  </span>
-                )}
-              </td>
-              <td class="stack-cell muted">{p.data.tags.slice(0, 3).join(', ')}</td>
-              <td class="date-cell muted r">
-                <time datetime={p.data.date.toISOString().slice(0, 10)}>{month(p.data.date)}</time>
-              </td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
-    <p class="footnote">Select a project for its full datasheet: features, specifications, and block diagram.</p>
-
-    <h3 class="sec also-h" id="also-h">Also built</h3>
-    <table class="dt also" aria-labelledby="also-h">
-      <thead>
-        <tr>
-          <th scope="col">Project</th>
-          <th scope="col">Function</th>
-          <th scope="col">Stack</th>
-        </tr>
-      </thead>
-      <tbody>
-        {
-          otherWork.map((w) => (
-            <tr>
-              <th scope="row">{w.name}</th>
-              <td>{w.function}</td>
-              <td class="muted">{w.stack}</td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
-    <p class="footnote">Working builds with tests and CI, not deployed. Their repositories are private.</p>
-  </section>
-
-  <section id="results" class="block" aria-labelledby="results-h">
-    <h2 class="sec" id="results-h">Measured characteristics</h2>
-    <p class="sub">
-      Project portfolio tracker, built and launched as a Software Engineer Intern at Leidos.{' '}
-      <span class="muted">FastAPI, async SQLAlchemy, React, PostgreSQL on Azure.</span>
+  <section class="tracker wrap" aria-labelledby="tracker-h">
+    <h2 class="h-l" id="tracker-h">At Leidos, my app replaced a spreadsheet with {tracker.formulas} formulas.</h2>
+    <div class="swap">
+      <figure>
+        <Dots n={tracker.formulas} cols={32} shape="cell" label={`${tracker.formulas} squares, one for each formula`} />
+        <figcaption>Before: an Excel workbook with {tracker.formulas} formulas</figcaption>
+      </figure>
+      <figure>
+        <Dots n={tracker.people} cols={10} shape="person" label={`${tracker.people} people`} />
+        <figcaption>After: a web app that {tracker.people}+ people use, including PMO leadership</figcaption>
+      </figure>
+    </div>
+    <p class="lead">
+      It tracks a portfolio of projects, and more than 1,600 automated tests run on every push. I measured before I
+      optimized:
     </p>
-    <table class="dt chars">
-      <thead>
-        <tr>
-          <th scope="col">Parameter</th>
-          <th scope="col">Conditions</th>
-          <th scope="col" class="r">Value<sup>1</sup></th>
-          <th scope="col">Unit</th>
-        </tr>
-      </thead>
-      <tbody>
-        {
-          characteristics.map((c) => (
-            <tr>
-              <th scope="row">
-                {c.param}
-                <span class="cond-m">{c.cond}</span>
-              </th>
-              <td class="muted">{c.cond}</td>
-              <td class="num">{c.value}</td>
-              <td class="muted unit">{c.unit}</td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
-    <p class="footnote">
-      <sup>1</sup> Measured at Leidos, May 2026 to now. Deployed to a private NIST 800-171 Azure environment with
-      Microsoft Entra single sign-on and role-based access.
-    </p>
-  </section>
-
-  <section id="experience" class="block" aria-labelledby="exp-h">
-    <h2 class="sec" id="exp-h">Revision history</h2>
-    <ol class="revs">
+    <ul class="cuts">
       {
-        experience.map((job, i) => (
-          <li class:list={['rev', { current: i === 0 }]}>
-            <p class="rev-period">{job.period}</p>
-            <div class="rev-body">
-              <h3>
-                {job.role}
-                <span class="rev-org">
-                  {job.org} · {job.place}
-                </span>
-              </h3>
-              <ul class="ticks rev-notes">{job.notes.map((n) => <li>{n}</li>)}</ul>
-            </div>
+        tracker.cuts.map((c) => (
+          <li>
+            <Dots n={100} on={100 - c.percent} cols={20} label={`100 dots, ${c.percent} of them emptied`} />
+            <p>
+              <strong>{c.percent}%</strong> {c.label}
+            </p>
           </li>
         ))
       }
-    </ol>
+    </ul>
   </section>
 
-  <section id="qualifications" class="block split" aria-labelledby="qual-h">
-    <div>
-      <h2 class="sec" id="qual-h">Qualifications</h2>
-      <table class="dt quals">
-        <tbody>
-          {
-            qualifications.map((q) => (
-              <tr>
-                <td class="q-result">{q.result}</td>
-                <th scope="row">{q.event}</th>
-                <td class="muted">{q.note}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
+  <div id="work">
+    <section class="chest blue" aria-labelledby="cr-h">
+      <div class="wrap">
+        <div class="say">
+          <h2 class="h-l" id="cr-h"><a href="/projects/chest-route/">Chest Route</a></h2>
+          <p class="lead">
+            A Fortnite map tool that splits a party of four across the island so nobody opens the same chest twice. It drew
+            visits from more than 140 countries during this fall's token hunt.
+          </p>
+          <p class="go">
+            <a href="/projects/chest-route/">How it works</a>
+            <a href="https://chestroute.com">Open chestroute.com</a>
+          </p>
+        </div>
+        <Image
+          src={island}
+          alt="The Chest Route map: an island with four numbered-off routes, one for each player, starting in different places."
+          widths={[480, 800, 1200, 1900]}
+          sizes="(max-width: 860px) 100vw, 62vw"
+          quality={80}
+        />
+      </div>
+    </section>
+
+    <div class="pair">
+      <section class="panel mint" aria-labelledby="ip-h">
+        <h2 class="h-l" id="ip-h"><a href="/projects/interview-prep/">Interview Prep</a></h2>
+        <p class="lead">
+          Mock coding interviews with an AI interviewer that talks and watches your code, then a daily plan built from what
+          you got wrong. In progress; it runs locally.
+        </p>
+        <Image
+          class="shot"
+          src={mock}
+          alt="A mock interview in progress: the interviewer asks about edge cases beside a Python solution that passes its two example tests."
+          widths={[600, 1000, 1600, 2240]}
+          sizes="(max-width: 860px) 150vw, 70vw"
+          quality={82}
+        />
+      </section>
+      <section class="panel pink" aria-labelledby="tl-h">
+        <h2 class="h-l" id="tl-h"><a href="/projects/throughline/">Throughline</a></h2>
+        <p class="lead">
+          News briefings written by AI from 281 feeds. A sentence that can't cite its sources gets cut. In progress; not
+          launched yet.
+        </p>
+        <Image
+          class="phone"
+          src={storyPhone}
+          alt="A Throughline story on a phone: three short paragraphs, each sentence followed by the numbers of its sources."
+          widths={[390, 780]}
+          sizes="390px"
+          quality={82}
+        />
+      </section>
     </div>
-    <div id="about">
-      <h2 class="sec">General description</h2>
-      {about.map((p) => <p>{p}</p>)}
+
+    <section class="systems wrap" aria-labelledby="sys-h">
+      <h2 class="h-l" id="sys-h">Three systems projects, measured on my laptop</h2>
+      <ul>
+        <li>
+          <SystemsFigure id="order-book" />
+          <h3 class="h-m"><a href="/projects/order-book/">Order Book</a></h3>
+          <p>A matching engine in C++20. In one microsecond it gets through about 55 operations; the usual std::map design gets through 21.</p>
+        </li>
+        <li>
+          <SystemsFigure id="job-queue" />
+          <h3 class="h-m"><a href="/projects/job-queue/">Job Queue</a></h3>
+          <p>A job queue in Go and PostgreSQL. I killed a worker with 7 jobs in hand, and all 7 finished within 15 seconds.</p>
+        </li>
+        <li>
+          <SystemsFigure id="memory-allocator" />
+          <h3 class="h-m"><a href="/projects/memory-allocator/">Memory Allocator</a></h3>
+          <p>malloc from scratch in C. Against glibc it is faster on 6 of 10 recorded and synthetic traces, and slower on 4.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="more wrap" aria-labelledby="more-h">
+      <h2 class="h-l" id="more-h">Hackathons and smaller builds</h2>
+      <ul class="rows">
+        {
+          rest.map((p) => (
+            <li>
+              <h3 class="h-m">
+                <a href={`/projects/${p.id}/`}>{p.data.title}</a>
+              </h3>
+              <p>{p.data.function}</p>
+              <p class="tag">{p.data.award ?? (p.data.status === 'Hackathon build' ? 'Built in 24 hours by a team of four' : 'Open source')}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <details>
+        <summary>Four more, in private repositories</summary>
+        <dl>
+          {otherWork.map((w) => (
+            <div>
+              <dt>{w.name}</dt>
+              <dd>{w.what}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
+    </section>
+  </div>
+
+  <section id="experience" class="sky" aria-labelledby="exp-h">
+    <div class="wrap exp">
+      <h2 class="h-l" id="exp-h">Experience</h2>
+      <ol>
+        {
+          experience.map((job) => (
+            <li>
+              <div>
+                <h3 class="h-m">{job.org}</h3>
+                <p>{job.role}</p>
+                <p>{job.period}</p>
+              </div>
+              <div class="notes">{job.notes.map((n) => <p>{n}</p>)}</div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap end">
+    <div>
+      <h2 class="h-l">About</h2>
+      {about.map((p) => <p class="lead">{p}</p>)}
+    </div>
+    <div>
+      <h2 class="h-l">Awards</h2>
+      <ul>
+        {
+          honors.map((h) => (
+            <li>
+              <strong>{h.result}</strong>
+              <span>
+                {h.event}
+                {h.note && <span class="note">{h.note}</span>}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 </Base>
 
 <style>
-  /* ---- Front page ---- */
-  .front {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(19rem, 22rem);
-    grid-template-areas:
-      'title title'
-      'fa pins';
-    gap: 2.25rem var(--gap);
-    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 6vw, 4.5rem);
+  /* Hero */
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+    --low: 180px; /* height of the second-busiest day */
   }
 
-  .title-block {
-    grid-area: title;
+  .hero-text {
+    width: 100%;
+    padding-block: clamp(1.5rem, 4vw, 3.5rem) calc(var(--low) + 4.5rem);
   }
 
-  .fa {
-    grid-area: fa;
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: var(--gap);
-    align-self: start;
+  .hero h1 {
+    max-width: 12.2em;
   }
 
-  .pins-col {
-    grid-area: pins;
-    align-self: start;
+  /* The chart sits behind the words: only its last day is tall enough to climb beside them. */
+  .hero :global(.visits) {
+    position: absolute;
+    inset: auto 0 0;
   }
 
-  h1 {
-    font-size: clamp(3.25rem, 9.5vw, 6rem);
-    font-stretch: 125%;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 0.92;
-    margin-bottom: 1.1rem;
-  }
-
-  .descriptor {
-    font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  .reach {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
+    margin-top: 0.75rem;
     font-weight: 500;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-    max-width: 26ch;
-    margin-bottom: 0.6rem;
   }
 
-  .school {
-    color: var(--ink-2);
-    margin: 0;
+  .reach a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
 
-  .fa .ticks li {
-    font-size: 0.98rem;
+  .hero .lead {
+    max-width: 33em;
+    margin-top: 1.5rem;
   }
 
-  /* ---- Blocks ---- */
-  .block {
-    padding-block: 1.5rem 3.5rem;
+  .key {
+    max-width: 25em;
+    margin-top: 0.75rem;
   }
 
-  .sub {
-    max-width: 70ch;
-    margin-bottom: 1.25rem;
+  section {
+    scroll-margin-top: 1rem;
   }
 
-  .muted {
-    color: var(--ink-2);
+  /* Leidos */
+  .tracker,
+  .systems,
+  .more,
+  .end {
+    padding-block: clamp(4.5rem, 10vw, 9rem);
   }
 
-  .r {
-    text-align: right;
+  .tracker h2 {
+    max-width: 15em;
   }
 
-  /* Selection table */
-  .selection .part {
-    font-size: 0.9rem;
-  }
-
-  .selection .name-cell {
-    font-weight: 700;
-    font-size: 1.05rem;
-    white-space: nowrap;
-  }
-
-  .selection .name-cell a {
-    text-decoration-color: var(--hair);
-    text-decoration-thickness: 2px;
-  }
-
-  .selection .name-cell a:hover {
-    text-decoration-color: currentColor;
-  }
-
-  .selection tr.lead .part {
-    background: var(--signal);
-    color: var(--signal-ink);
-    padding: 0.15rem 0.35rem;
-    margin-left: -0.35rem;
-  }
-
-  .selection .fn-cell {
-    max-width: 30ch;
-  }
-
-  .selection .status-cell {
-    white-space: nowrap;
-    font-size: 0.88rem;
-    font-weight: 600;
-  }
-
-  .status.live::before {
-    content: '';
-    display: inline-block;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--signal);
-    margin-right: 0.4rem;
-    vertical-align: 0.05em;
-  }
-
-  .award {
-    color: var(--ink);
-    font-weight: 700;
-  }
-
-  .selection .stack-cell,
-  .selection .date-cell {
-    font-size: 0.88rem;
-  }
-
-  .selection .date-cell {
-    white-space: nowrap;
-  }
-
-  .selection th[scope='row'] {
-    text-align: left;
-  }
-
-  /* Also built */
-  .also-h {
-    margin-top: 2.75rem;
-  }
-
-  .also th[scope='row'] {
-    text-align: left;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  .also td {
-    max-width: 52ch;
-  }
-
-  .also .muted {
-    font-size: 0.88rem;
-    max-width: 22ch;
-  }
-
-  /* Characteristics */
-  .chars th[scope='row'] {
-    font-weight: 600;
-    text-align: left;
-  }
-
-  .chars .num {
-    font-size: 1.15rem;
-    font-stretch: 110%;
-    font-weight: 750;
-  }
-
-  .chars .unit {
-    width: 6rem;
-  }
-
-  .cond-m {
-    display: none;
-  }
-
-  /* Revision history */
-  .revs {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .rev {
+  .swap {
     display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr);
-    gap: 0.25rem var(--gap);
+    grid-template-columns: 1.55fr 1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: end;
+    margin-block: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  .swap figcaption {
+    margin-top: 1.25rem;
+    max-width: 26em;
+  }
+
+  .tracker > .lead {
+    max-width: 34em;
+  }
+
+  .cuts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem clamp(1.5rem, 5vw, 5rem);
+    margin-top: 2rem;
+  }
+
+  .cuts p {
+    margin-top: 0.75rem;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  /* Chest Route */
+  .chest .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    align-items: center;
+    gap: 1rem;
+    padding-right: 0;
+  }
+
+  .chest .lead {
+    margin-block: 1.25rem 1.75rem;
+  }
+
+  .go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
+    font-weight: 500;
+  }
+
+  .go a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  h2 a,
+  h3 a {
+    text-decoration-thickness: 0.045em;
+    text-underline-offset: 0.12em;
+  }
+
+  /* Interview Prep and Throughline */
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: clamp(38rem, 62vw, 56rem);
+    padding: clamp(3rem, 6vw, 5.5rem) var(--gutter) 0;
+    overflow: hidden;
+  }
+
+  .panel .lead {
+    max-width: 27em;
+    margin-block: 1.25rem 2.5rem;
+  }
+
+  .shot {
+    flex: none;
+    width: 62rem;
+    max-width: none;
+    border-radius: 0.6rem 0 0 0;
+  }
+
+  .phone {
+    flex: none;
+    width: min(100%, 24.375rem);
+    margin-inline: auto;
+    border-radius: 2rem 2rem 0 0;
+  }
+
+  /* Systems */
+  .systems h2 {
+    max-width: 13em;
+  }
+
+  .systems ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem clamp(2rem, 5vw, 5rem);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .systems h3 {
+    margin-block: 1.75rem 0.5rem;
+  }
+
+  /* Smaller builds */
+  .more {
+    padding-top: 0;
+  }
+
+  .rows {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .rows li {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1fr;
+    align-items: baseline;
+    gap: 0.25rem 2rem;
     padding-block: 1.25rem;
-    border-bottom: 1px solid var(--hair);
+    border-top: 2px solid;
   }
 
-  .rev:last-child {
-    border-bottom-color: var(--rule);
-  }
-
-  .rev-period {
-    font-weight: 650;
-    font-size: 0.92rem;
-    margin: 0;
-    padding-top: 0.15rem;
-  }
-
-  .rev.current .rev-period {
-    color: var(--signal);
-  }
-
-  .rev h3 {
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-bottom: 0.6rem;
-  }
-
-  .rev-org {
-    display: block;
-    font-size: 1rem;
+  .tag {
     font-weight: 500;
-    color: var(--ink-2);
-    margin-top: 0.15rem;
   }
 
-  .rev-notes {
-    max-width: 72ch;
+  details {
+    border-block: 2px solid;
   }
 
-  .rev-notes li {
-    font-size: 0.98rem;
+  summary {
+    padding-block: 1.25rem;
+    font-weight: 500;
+    cursor: pointer;
   }
 
-  .rev-notes li:last-child {
-    margin-bottom: 0;
-  }
-
-  /* Qualifications + description */
-  .split {
+  dl {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: var(--gap);
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 3rem;
+    margin: 0;
+    padding-block: 0.5rem 2rem;
   }
 
-  .quals td,
-  .quals th {
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  /* Experience */
+  .exp {
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+  }
+
+  .exp li {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 1rem 3rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .exp h3 {
+    margin-bottom: 0.4rem;
+  }
+
+  .notes {
+    display: grid;
+    gap: 0.9rem;
+    max-width: 38em;
+  }
+
+  /* About, awards */
+  .end {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 4rem clamp(3rem, 7vw, 7rem);
+  }
+
+  .end .lead {
+    max-width: 32em;
+    margin-top: 1.5rem;
+  }
+
+  .end ul {
+    margin-top: 1.5rem;
+  }
+
+  .end li {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem;
     padding-block: 0.6rem;
   }
 
-  .quals tr:first-child td,
-  .quals tr:first-child th {
-    border-top: 1px solid var(--rule);
-  }
-
-  .quals th {
-    text-align: left;
-    font-weight: 600;
-  }
-
-  .q-result {
-    font-weight: 750;
-    font-stretch: 110%;
-    white-space: nowrap;
-    width: 7rem;
-  }
-
-  #about p {
-    max-width: 62ch;
-  }
-
-  /* ---- Responsive ---- */
-  @media (max-width: 1000px) {
-    .front {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'title' 'fa' 'pins';
-    }
-
-    .pins-col {
-      max-width: 26rem;
-    }
-
-    .rev {
-      grid-template-columns: 9rem minmax(0, 1fr);
-    }
-
-    .split {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2.5rem;
-    }
+  .note {
+    display: block;
   }
 
   @media (max-width: 860px) {
-    /* Selection table becomes stacked entries. */
-    .selection thead {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-
-    .selection,
-    .selection tbody,
-    .selection tr,
-    .selection td,
-    .selection th {
-      display: block;
-    }
-
-    .selection tr {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      gap: 0.2rem 0.75rem;
-      padding-block: 0.9rem;
-      border-bottom: 1px solid var(--hair);
-    }
-
-    .selection tbody tr:first-child {
-      border-top: 1px solid var(--rule);
-    }
-
-    .selection td,
-    .selection th {
-      padding: 0;
-      border: 0 !important;
-    }
-
-    .selection .part-cell {
-      grid-column: 1;
-      grid-row: 1;
-      align-self: center;
-    }
-
-    .selection .name-cell {
-      grid-column: 2;
-      grid-row: 1;
-    }
-
-    .selection .date-cell {
-      grid-column: 3;
-      grid-row: 1;
-      align-self: center;
-    }
-
-    .selection .fn-cell,
-    .selection .status-cell,
-    .selection .stack-cell {
-      grid-column: 1 / -1;
-      max-width: none;
-    }
-
-    .selection .status-cell {
-      white-space: normal;
-    }
-
-    .fa {
+    .swap,
+    .pair,
+    .systems ul,
+    .exp li,
+    .end,
+    dl {
       grid-template-columns: minmax(0, 1fr);
-      gap: 1.5rem;
     }
 
-    /* Also-built table becomes stacked entries. */
-    .also thead {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
+    .cuts {
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .also,
-    .also tbody,
-    .also tr,
-    .also td,
-    .also th {
-      display: block;
+    .cuts li {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
+      gap: 1.25rem;
     }
 
-    .also tr {
-      padding-block: 0.8rem;
-      border-bottom: 1px solid var(--hair);
+    .cuts p {
+      margin: 0;
     }
 
-    .also tbody tr:first-child {
-      border-top: 1px solid var(--rule);
+    .chest .wrap {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 4rem 0 0;
     }
 
-    .also td,
-    .also th {
-      padding: 0;
-      border: 0 !important;
-      max-width: none;
+    .say {
+      padding-inline: var(--gutter);
     }
 
-    .also th[scope='row'] {
-      white-space: normal;
-      margin-bottom: 0.2rem;
+    .panel {
+      height: auto;
     }
 
-    .also .muted {
-      margin-top: 0.25rem;
-      max-width: none;
+    .panel .shot {
+      width: 40rem;
     }
 
-    .chars thead th:nth-child(2),
-    .chars td:nth-child(2) {
-      display: none;
+    .panel .phone {
+      max-height: 30rem;
+      object-fit: cover;
+      object-position: top;
     }
 
-    .cond-m {
-      display: block;
-      font-weight: 400;
-      font-size: 0.85rem;
-      color: var(--ink-2);
-      margin-top: 0.1rem;
+    .rows li {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
-  @media (max-width: 560px) {
-    .rev {
-      grid-template-columns: minmax(0, 1fr);
+  /* The last day's column climbs beside the words on a phone. */
+  @media (max-width: 640px) {
+    .key {
+      font-size: 1.0625rem;
     }
+  }
 
-    .chars .unit {
-      width: auto;
+  @media (min-width: 641px) {
+    .hero {
+      --low: 204px;
+      min-height: min(calc(100svh - 4.25rem), 60rem);
     }
+  }
 
-    .dt td,
-    .dt th {
-      padding-inline: 0.5rem;
+  @media (max-width: 640px) {
+    .hero {
+      min-height: min(calc(100svh - 4.25rem), 50rem);
     }
   }
 </style>

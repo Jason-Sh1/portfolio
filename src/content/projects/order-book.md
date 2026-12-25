@@ -1,6 +1,6 @@
 ---
 title: Order Book
-code: OB-1
+tone: gold
 date: 2026-10-31
 order: 4
 function: C++20 limit order book and matching engine, benchmarked against std::map
