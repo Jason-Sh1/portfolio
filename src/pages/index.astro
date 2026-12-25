@@ -508,11 +508,6 @@ const rest = projects.filter((p) => !shown.includes(p.id));
   }
 
   @media (max-width: 860px) {
-    .swap {
-      grid-template-rows: none;
-    }
-
-    .swap,
     .pair,
     .systems ul,
     .exp li,
@@ -585,6 +580,12 @@ const rest = projects.filter((p) => !shown.includes(p.id));
   @media (max-width: 640px) {
     .hero {
       min-height: min(calc(100svh - 4.25rem), 50rem);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .swap {
+      grid-template: none / minmax(0, 1fr);
     }
   }
 </style>

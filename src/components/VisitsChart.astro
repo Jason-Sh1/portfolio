@@ -22,6 +22,7 @@ const dots = visitsPerDay.map((v) => Math.max(1, Math.round(v / visitsPerDot)));
 <style>
   .visits {
     margin: 0;
+    --edge: max(var(--gutter), (100% - var(--page)) / 2);
     --c: 4;
     /* 29 days of 4 dots, with a little air, from the text margin to the right edge. */
     --p: min(3px, (100vw - var(--gutter)) / 122);
@@ -31,7 +32,7 @@ const dots = visitsPerDay.map((v) => Math.max(1, Math.round(v / visitsPerDot)));
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    padding-left: var(--gutter);
+    padding-left: var(--edge);
   }
 
   .day {
@@ -65,7 +66,7 @@ const dots = visitsPerDay.map((v) => Math.max(1, Math.round(v / visitsPerDot)));
   figcaption {
     display: flex;
     justify-content: space-between;
-    padding: 0.5rem var(--gutter) 0.75rem;
+    padding: 0.5rem var(--edge) 0.75rem;
     font-size: 1rem;
     font-weight: 500;
   }
@@ -93,8 +94,8 @@ const dots = visitsPerDay.map((v) => Math.max(1, Math.round(v / visitsPerDot)));
 
   @media (min-width: 1880px) {
     .visits {
-      --c: 9;
-      --p: 7px;
+      --c: 8;
+      --p: 6px;
     }
   }
 

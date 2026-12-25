@@ -12,6 +12,7 @@ interface Props {
 
 const { title, description = profile.description, tone = 'gold' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const isPage = !Astro.url.pathname.startsWith('/404');
 const card = new URL('/card.png', Astro.site);
 ---
 
@@ -22,7 +23,7 @@ const card = new URL('/card.png', Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {isPage && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
@@ -110,6 +111,7 @@ const card = new URL('/card.png', Astro.site);
 
   .home {
     margin-right: auto;
+    white-space: nowrap;
   }
 
   nav {
@@ -145,9 +147,18 @@ const card = new URL('/card.png', Astro.site);
       font-size: 1.0625rem;
     }
 
-    /* The hero already says the name; the bar needs the room. */
     nav {
       gap: 0.8rem;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .bar {
+      font-size: 0.9375rem;
+    }
+
+    nav {
+      gap: 0.6rem;
     }
   }
 </style>
