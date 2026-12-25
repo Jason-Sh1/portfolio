@@ -57,7 +57,7 @@ spacing:
 
 ## The idea
 
-"Jason Shi builds software, then counts what happens." The page does the same. A number that matters is drawn as that many things: 32,076 visits are dots, 446 formulas are cells, 30 people are people. Beside the numbers sit real screens of the running software. Isotype charts and one-ink printing are the ancestors.
+"I’m Jason Shi. I build software people use." The page shows the evidence. A number that matters is drawn as that many things: 32,076 visits are dots, 446 formulas are cells, 30 people are people. Beside the numbers sit real screens of the running software. Isotype charts and one-ink printing are the ancestors.
 
 ## Rules
 

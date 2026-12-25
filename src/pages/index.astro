@@ -21,7 +21,7 @@ const rest = projects.filter((p) => !shown.includes(p.id));
 <Base title={`${profile.name}, software engineer`}>
   <section class="hero gold">
     <div class="wrap hero-text">
-      <h1 class="h-xl">{profile.name} {profile.headline}</h1>
+      <h1 class="h-xl">{profile.headline}</h1>
       <p class="lead">{profile.intro}</p>
       <ul class="reach">
         <li><a href={`mailto:${profile.email}`}>Email me</a></li>
@@ -229,7 +229,7 @@ const rest = projects.filter((p) => !shown.includes(p.id));
   }
 
   .hero h1 {
-    max-width: 12.2em;
+    max-width: 10.5em;
   }
 
   /* The chart sits behind the words: only its last day is tall enough to climb beside them. */

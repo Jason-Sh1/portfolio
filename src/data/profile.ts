@@ -4,7 +4,7 @@
 
 export const profile = {
   name: 'Jason Shi',
-  headline: 'builds software, then counts what happens.',
+  headline: 'I’m Jason Shi. I\u00a0build software people use.',
   intro:
     'I study computer science at the University of Maryland and work as a software engineer intern at Leidos, where 30+ people use the tracker I built.',
   email: 'jshi1213@umd.edu',

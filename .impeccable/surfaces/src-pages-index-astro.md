@@ -10,7 +10,7 @@ related_targets: ["src/pages/projects/[slug].astro", "src/pages/404.astro"]
 Visitor mode: Experience (the work leads). Audience: SWE and applied-AI recruiters and engineers, under a minute, often on a phone. Action: open a project or a repository, or email.
 Constraints: PRODUCT.md.
 
-THESIS: Jason builds software, then counts what happens. Every number that matters is drawn as things you can count, next to the real software.
+THESIS: Jason builds software people use, and the page shows the evidence. Every number that matters is drawn as things you can count, next to the real software.
 
 FIRST VIEWPORT: his name in the headline, who he is, three links, and 29 days of Chest Route visits as dots, ten visits each, climbing off the right edge on the last day.
 
