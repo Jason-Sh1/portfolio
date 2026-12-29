@@ -30,7 +30,7 @@ A working allocator is half the project. The other half is measuring it fairly a
 
 ## Where it wins and where it loses
 
-Against glibc, v2 is faster on six of the ten traces and slower on four. The losses, 0.43× to 0.84×, are on small-object churn, most likely (not yet profiled) because glibc’s per-thread cache skips the coalescing v2 does on every free. Three wins are 1.2× to 2.3× on lifetime-structured and mixed-size traces; a fourth, 1.2× on a trace recorded from python3, is within run-to-run noise. The two largest, 3.0× and 8.1×, turned out under review to come mostly from glibc’s heap-trimming policy rather than from v2's free lists: with trimming turned off they shrink to 1.2× and 1.1×. The results file reports both columns.
+Against glibc, v2 is faster on six of the ten traces and slower on four. The losses, 0.43× to 0.84×, are on small-object churn. Profiling points to glibc’s per-thread cache of recently freed blocks: with a similar cache placed in front of it, v2 matched or beat glibc on all four. Three wins are 1.2× to 2.3× on lifetime-structured and mixed-size traces; a fourth, 1.2× on a trace recorded from python3, is within run-to-run noise. The two largest, 3.0× and 8.1×, turned out under review to come mostly from glibc’s heap-trimming policy rather than from v2's free lists: with trimming turned off they shrink to 1.2× and 1.1×. The results file reports both columns.
 
 ## Known limits
 
